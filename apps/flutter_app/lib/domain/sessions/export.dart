@@ -24,6 +24,7 @@ const backupSettingKeys = [
   'voice.engine',
   'voice.end_wait',
   'voice.rate',
+  'coach.inline_upgrade',
   'app.language',
 ];
 

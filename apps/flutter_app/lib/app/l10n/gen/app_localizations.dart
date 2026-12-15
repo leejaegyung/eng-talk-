@@ -2440,6 +2440,72 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'{rate}배'**
   String settingsSpeechRateValue(String rate);
+
+  /// No description provided for @conversationSayIt.
+  ///
+  /// In ko, this message translates to:
+  /// **'영어로?'**
+  String get conversationSayIt;
+
+  /// No description provided for @sayItTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'이거 영어로 뭐예요?'**
+  String get sayItTitle;
+
+  /// No description provided for @sayItHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'하고 싶은 말을 한국어로 적어 주세요'**
+  String get sayItHint;
+
+  /// No description provided for @sayItKeyboardMic.
+  ///
+  /// In ko, this message translates to:
+  /// **'키보드의 마이크 버튼으로 말해서 적어도 돼요.'**
+  String get sayItKeyboardMic;
+
+  /// No description provided for @sayItAsk.
+  ///
+  /// In ko, this message translates to:
+  /// **'영어로 바꾸기'**
+  String get sayItAsk;
+
+  /// No description provided for @sayItUse.
+  ///
+  /// In ko, this message translates to:
+  /// **'이걸로 답하기'**
+  String get sayItUse;
+
+  /// No description provided for @sayItFailed.
+  ///
+  /// In ko, this message translates to:
+  /// **'바꾸지 못했어요. 다시 시도해 주세요.'**
+  String get sayItFailed;
+
+  /// No description provided for @sayItReady.
+  ///
+  /// In ko, this message translates to:
+  /// **'입력칸에 넣었어요. 그대로 보내거나 🎤로 소리 내어 말해 보세요.'**
+  String get sayItReady;
+
+  /// No description provided for @conversationUpgrade.
+  ///
+  /// In ko, this message translates to:
+  /// **'더 자연스럽게: {better}'**
+  String conversationUpgrade(String better);
+
+  /// No description provided for @settingsInlineUpgrade.
+  ///
+  /// In ko, this message translates to:
+  /// **'대화 중 더 자연스러운 표현 보기'**
+  String get settingsInlineUpgrade;
+
+  /// No description provided for @settingsInlineUpgradeNote.
+  ///
+  /// In ko, this message translates to:
+  /// **'내가 한 말 아래에 고친 문장을 바로 보여줘요. 요청이 늘어 구독 사용량이 조금 더 들어요.'**
+  String get settingsInlineUpgradeNote;
 }
 
 class _AppLocalizationsDelegate

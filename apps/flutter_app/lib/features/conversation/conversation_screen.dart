@@ -7,10 +7,12 @@ import '../../app/router.dart';
 import '../../domain/conversation/conversation_policy.dart';
 import '../../domain/conversation/session_enums.dart';
 import '../../domain/conversation/session_types.dart';
+import '../../domain/learning/phrase_coach.dart';
 import '../common/failure_text.dart';
 import '../common/mode_text.dart';
 import '../common/speech_problem.dart';
 import 'conversation_controller.dart';
+import 'say_it_sheet.dart';
 
 /// S06. No scores or mistake counters here (spec §3.3).
 class ConversationScreen extends ConsumerStatefulWidget {
@@ -44,6 +46,28 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
     final text = _input.text;
     _input.clear();
     await ref.read(conversationProvider.notifier).send(text);
+  }
+
+  /// "In English?": the picked sentence goes to the input box to send or
+  /// to say out loud.
+  Future<void> _sayIt() async {
+    final coach = ref
+        .read(conversationProvider)
+        .turns
+        .where((t) => t.speaker == Speaker.assistant)
+        .lastOrNull
+        ?.text;
+    final picked = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => SayItSheet(context: coach),
+    );
+    if (picked == null || !mounted) return;
+    ref.read(conversationProvider.notifier).useDraft(picked);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(AppLocalizations.of(context).sayItReady)),
+    );
   }
 
   @override
@@ -142,7 +166,8 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                     padding: const EdgeInsets.all(24),
                     reverse: true,
                     children: [
-                      for (final t in s.turns.reversed) _Line(turn: t),
+                      for (final t in s.turns.reversed)
+                        _Line(turn: t, upgrade: s.upgrades[t.id]),
                     ],
                   )
                 : _Centered(
@@ -245,6 +270,11 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                     label: Text(label),
                     onPressed: canAct ? () => ctrl.act(action) : null,
                   ),
+                ActionChip(
+                  avatar: const Icon(Icons.translate, size: 18),
+                  label: Text(l10n.conversationSayIt),
+                  onPressed: s.ended ? null : _sayIt,
+                ),
               ],
             ),
           ),
@@ -390,9 +420,12 @@ class _Centered extends StatelessWidget {
 
 /// Large subtitles (spec §3.3). Quick-action lines are shown smaller.
 class _Line extends StatelessWidget {
-  const _Line({required this.turn});
+  const _Line({required this.turn, this.upgrade});
 
   final ConversationTurn turn;
+
+  /// A more natural version of the learner's line, if any.
+  final PhraseUpgrade? upgrade;
 
   @override
   Widget build(BuildContext context) {
@@ -401,10 +434,43 @@ class _Line extends StatelessWidget {
     final colors = theme.colorScheme;
     final mine = turn.speaker == Speaker.user;
     // Screen readers hear who said it, not just the words.
-    return Semantics(
+    final line = Semantics(
       label: mine ? l10n.a11yYouSaid(turn.text) : l10n.a11yCoachSaid(turn.text),
       excludeSemantics: true,
       child: _bubble(theme, colors, mine),
+    );
+    final up = upgrade;
+    if (up == null) return line;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        line,
+        Container(
+          constraints: const BoxConstraints(maxWidth: 560),
+          padding: const EdgeInsets.only(bottom: 6, left: 48),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              SelectableText(
+                '✨ ${l10n.conversationUpgrade(up.better)}',
+                textAlign: TextAlign.end,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: colors.onSurface,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              if (up.whyKo case final why?)
+                Text(
+                  why,
+                  textAlign: TextAlign.end,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colors.onSurfaceVariant,
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 

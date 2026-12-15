@@ -210,6 +210,13 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ),
               SwitchListTile(
+                secondary: const Icon(Icons.auto_awesome_outlined),
+                title: Text(l10n.settingsInlineUpgrade),
+                subtitle: Text(l10n.settingsInlineUpgradeNote),
+                value: s.inlineUpgrade,
+                onChanged: ctrl.setInlineUpgrade,
+              ),
+              SwitchListTile(
                 secondary: const Icon(Icons.edit_note),
                 title: Text(l10n.settingsConfirmSpeech),
                 subtitle: Text(l10n.settingsConfirmSpeechNote),

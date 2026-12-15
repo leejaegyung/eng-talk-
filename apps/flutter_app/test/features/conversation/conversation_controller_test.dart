@@ -320,6 +320,43 @@ void main() {
     },
   );
 
+  test(
+    'inline upgrade: a more natural version under the learner line',
+    () async {
+      settings.values[SettingKeys.inlineUpgrade] = 'true';
+      ai.responder = smartReplies;
+      container = make();
+      await pumpEventQueue();
+      await ctrl().send('I go to the park yesterday.');
+      await pumpEventQueue();
+      final mine = state().turns.lastWhere((t) => t.speaker == Speaker.user);
+      expect(
+        state().upgrades[mine.id]?.better,
+        'I went to the park yesterday.',
+      );
+      expect(state().upgrades[mine.id]?.whyKo, '지난 일은 과거형');
+      expect(
+        ai.chats.where((c) => c.first.content.contains('sounds unnatural')),
+        hasLength(1),
+      );
+
+      await ctrl().send('I like it a lot.');
+      await pumpEventQueue();
+      final second = state().turns.lastWhere((t) => t.speaker == Speaker.user);
+      expect(state().upgrades[second.id], isNull, reason: 'already natural');
+    },
+  );
+
+  test('inline upgrade is off by default: no extra request', () async {
+    await ctrl().send('I go to the park yesterday.');
+    await pumpEventQueue();
+    expect(state().upgrades, isEmpty);
+    expect(
+      ai.chats.where((c) => c.first.content.contains('sounds unnatural')),
+      isEmpty,
+    );
+  });
+
   test('paused mid-reply: fragment dropped, asked again on resume', () async {
     final gate = Completer<void>();
     ai.gate = gate.future;

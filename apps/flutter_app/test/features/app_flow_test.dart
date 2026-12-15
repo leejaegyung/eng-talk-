@@ -27,6 +27,13 @@ void main() {
       );
     }
     await tester.ensureVisible(find.text(text).first);
+    await settle(tester);
+    // ensureVisible can leave it just past the bottom edge.
+    final screen = Offset.zero & tester.view.physicalSize;
+    if (!screen.contains(tester.getCenter(find.text(text).first))) {
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -300));
+      await settle(tester);
+    }
     await tester.tap(find.text(text).first);
     await settle(tester);
   }
@@ -653,6 +660,77 @@ void main() {
       (await fromCsv.repo.load(restored.id))!.turns.single.text,
       'I like rockets.',
     );
+  });
+
+  testWidgets('"In English?": Korean in, an English answer to send', (
+    tester,
+  ) async {
+    final h = Harness();
+    await h.boot(tester);
+    await tapText(tester, '대화 시작');
+    final start = find.widgetWithText(FilledButton, '대화 시작');
+    await tester.ensureVisible(start);
+    await tester.tap(start);
+    await settle(tester);
+
+    await tester.ensureVisible(find.text('영어로?'));
+    await settle(tester);
+    await tester.tap(find.text('영어로?'));
+    await settle(tester);
+    expect(find.text('이거 영어로 뭐예요?'), findsOneWidget);
+    await tester.enterText(
+      find.widgetWithText(TextField, '하고 싶은 말을 한국어로 적어 주세요'),
+      '너무 피곤해서 요리 못 했어',
+    );
+    await tester.tap(find.text('영어로 바꾸기'));
+    await settle(tester);
+    expect(find.text('I was too tired to cook.'), findsOneWidget);
+    expect(find.textContaining('too ~ to'), findsOneWidget);
+    final asked = h.ai.chats.last.last.content;
+    expect(asked, contains('너무 피곤해서'));
+    expect(asked, contains('The coach just asked'), reason: 'context');
+
+    await tester.tap(
+      find.text('🔊 듣기').evaluate().isEmpty
+          ? find.byIcon(Icons.volume_up).last
+          : find.text('🔊 듣기'),
+    );
+    await settle(tester);
+    expect(h.voice.spoken.last, 'I was too tired to cook.');
+
+    await tester.tap(find.text('이걸로 답하기'));
+    await settle(tester);
+    expect(find.text('이거 영어로 뭐예요?'), findsNothing);
+    final input = tester.widget<TextField>(
+      find.widgetWithText(TextField, 'I was too tired to cook.'),
+    );
+    expect(input.controller!.text, 'I was too tired to cook.');
+    await tester.tap(find.widgetWithText(FilledButton, '보내기'));
+    await settle(tester);
+    expect(find.text('I was too tired to cook.'), findsWidgets);
+  });
+
+  testWidgets('inline upgrade shows under my line when turned on', (
+    tester,
+  ) async {
+    final h = Harness(
+      settings: MemorySettings({
+        SettingKeys.onboardingDone: 'true',
+        SettingKeys.handsFree: 'false',
+        SettingKeys.inlineUpgrade: 'true',
+      }),
+    );
+    await h.boot(tester);
+    await tapText(tester, '대화 시작');
+    final start = find.widgetWithText(FilledButton, '대화 시작');
+    await tester.ensureVisible(start);
+    await tester.tap(start);
+    await settle(tester);
+    await tester.enterText(find.byType(TextField), 'I go to work by bus.');
+    await tester.tap(find.widgetWithText(FilledButton, '보내기'));
+    await settle(tester);
+    expect(find.text('✨ 더 자연스럽게: I went to work by bus.'), findsOneWidget);
+    expect(find.text('지난 일은 과거형'), findsOneWidget);
   });
 
   testWidgets('review: repeat each sentence N times with check boxes', (

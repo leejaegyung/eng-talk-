@@ -30,6 +30,7 @@ final class SettingsState {
     this.reviewRepeats = 5,
     this.endWait = EndWait.normal,
     this.speechRate = 1.0,
+    this.inlineUpgrade = false,
     this.exportedTo,
     this.cleared = false,
     this.errorCount = 0,
@@ -55,6 +56,7 @@ final class SettingsState {
 
   /// The coach's speaking pace (1.0 = normal).
   final double speechRate;
+  final bool inlineUpgrade;
 
   /// Where the last export was saved.
   final String? exportedTo;
@@ -81,6 +83,7 @@ final class SettingsState {
     int? reviewRepeats,
     EndWait? endWait,
     double? speechRate,
+    bool? inlineUpgrade,
     String? exportedTo,
     bool? cleared,
     int? errorCount,
@@ -100,6 +103,7 @@ final class SettingsState {
     reviewRepeats: reviewRepeats ?? this.reviewRepeats,
     endWait: endWait ?? this.endWait,
     speechRate: speechRate ?? this.speechRate,
+    inlineUpgrade: inlineUpgrade ?? this.inlineUpgrade,
     exportedTo: exportedTo ?? this.exportedTo,
     cleared: cleared ?? this.cleared,
     errorCount: errorCount ?? this.errorCount,
@@ -140,6 +144,7 @@ class SettingsController extends Notifier<SettingsState> {
     );
     final endWait = EndWait.parse(await _store.read(SettingKeys.endWait));
     final rate = parseSpeechRate(await _store.read(SettingKeys.speechRate));
+    final upgrade = await _store.read(SettingKeys.inlineUpgrade) == 'true';
     final signedIn = await _account.isSignedIn();
     final errors = (await ref.read(errorJournalProvider).entries()).length;
     if (!ref.mounted) return;
@@ -154,6 +159,7 @@ class SettingsController extends Notifier<SettingsState> {
           : reviewRepeatOptions.first,
       endWait: endWait,
       speechRate: rate,
+      inlineUpgrade: upgrade,
       errorCount: errors,
     );
     if (signedIn) await checkConnection();
@@ -284,6 +290,11 @@ class SettingsController extends Notifier<SettingsState> {
   Future<void> setReviewRepeats(int n) async {
     state = state.copyWith(reviewRepeats: n);
     await _store.write(SettingKeys.reviewRepeats, '$n');
+  }
+
+  Future<void> setInlineUpgrade(bool on) async {
+    state = state.copyWith(inlineUpgrade: on);
+    await _store.write(SettingKeys.inlineUpgrade, '$on');
   }
 
   Future<void> setSpeechRate(double rate) async {

@@ -1320,4 +1320,40 @@ class AppLocalizationsKo extends AppLocalizations {
   String settingsSpeechRateValue(String rate) {
     return '$rate배';
   }
+
+  @override
+  String get conversationSayIt => '영어로?';
+
+  @override
+  String get sayItTitle => '이거 영어로 뭐예요?';
+
+  @override
+  String get sayItHint => '하고 싶은 말을 한국어로 적어 주세요';
+
+  @override
+  String get sayItKeyboardMic => '키보드의 마이크 버튼으로 말해서 적어도 돼요.';
+
+  @override
+  String get sayItAsk => '영어로 바꾸기';
+
+  @override
+  String get sayItUse => '이걸로 답하기';
+
+  @override
+  String get sayItFailed => '바꾸지 못했어요. 다시 시도해 주세요.';
+
+  @override
+  String get sayItReady => '입력칸에 넣었어요. 그대로 보내거나 🎤로 소리 내어 말해 보세요.';
+
+  @override
+  String conversationUpgrade(String better) {
+    return '더 자연스럽게: $better';
+  }
+
+  @override
+  String get settingsInlineUpgrade => '대화 중 더 자연스러운 표현 보기';
+
+  @override
+  String get settingsInlineUpgradeNote =>
+      '내가 한 말 아래에 고친 문장을 바로 보여줘요. 요청이 늘어 구독 사용량이 조금 더 들어요.';
 }

@@ -1365,4 +1365,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String settingsSpeechRateValue(String rate) {
     return '$rate×';
   }
+
+  @override
+  String get conversationSayIt => 'In English?';
+
+  @override
+  String get sayItTitle => 'How do I say this in English?';
+
+  @override
+  String get sayItHint => 'Write what you want to say, in Korean';
+
+  @override
+  String get sayItKeyboardMic =>
+      'You can also dictate with your keyboard\'s mic.';
+
+  @override
+  String get sayItAsk => 'Put it in English';
+
+  @override
+  String get sayItUse => 'Answer with this';
+
+  @override
+  String get sayItFailed => 'Couldn\'t do it. Please try again.';
+
+  @override
+  String get sayItReady =>
+      'It\'s in the input box. Send it, or say it out loud with 🎤.';
+
+  @override
+  String conversationUpgrade(String better) {
+    return 'More natural: $better';
+  }
+
+  @override
+  String get settingsInlineUpgrade => 'Show a more natural version as I talk';
+
+  @override
+  String get settingsInlineUpgradeNote =>
+      'Shows a fixed sentence under what you said. Uses a bit more of your plan.';
 }

@@ -305,6 +305,27 @@ List<ChatChunk>? smartReplies(List<ChatMessage> messages) {
       ),
     ];
   }
+  if (system.contains('is stuck: they')) {
+    return const [
+      TextDelta(
+        '{"options": [{"en": "I was too tired to cook.", '
+        '"note_ko": "too ~ to: 너무 ~해서 못하다"}]}',
+      ),
+    ];
+  }
+  if (system.contains('If it has a mistake or sounds unnatural')) {
+    final said = RegExp(r'learner said[^"]*"([^"]*)"')
+        .firstMatch(messages[1].content)
+        ?.group(1);
+    return [
+      TextDelta(
+        said != null && said.contains(' go ')
+            ? '{"ok": false, "better": "${said.replaceFirst(' go ', ' went ')}", '
+                  '"why_ko": "지난 일은 과거형"}'
+            : '{"ok": true}',
+      ),
+    ];
+  }
   if (system.contains('placement conversation')) {
     return const [
       TextDelta(

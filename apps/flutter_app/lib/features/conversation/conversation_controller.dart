@@ -17,6 +17,7 @@ import '../../domain/conversation/session_types.dart';
 import '../../domain/credentials/provider_account.dart';
 import '../../domain/feedback/feedback.dart';
 import '../../domain/learning/focus.dart';
+import '../../domain/learning/phrase_coach.dart';
 import '../../domain/providers/ai_provider.dart';
 import '../../domain/providers/provider_failure.dart';
 import '../../domain/sessions/session_records.dart';
@@ -59,6 +60,7 @@ final class ConversationState {
     this.handsFree = false,
     this.draft,
     this.failure,
+    this.upgrades = const {},
   });
 
   /// Null until the account has been checked.
@@ -108,6 +110,10 @@ final class ConversationState {
       phase == SessionPhase.aiSpeaking ||
       phase == SessionPhase.userSpeaking;
 
+  /// More natural versions of the learner's lines, by turn id (shown under
+  /// them when the setting is on).
+  final Map<int, PhraseUpgrade> upgrades;
+
   int get learnerAnswers =>
       turns.where((t) => t.speaker == Speaker.user && !t.isRequest).length;
 
@@ -126,6 +132,7 @@ final class ConversationState {
     Object? speechIssue = _unset,
     bool? hintSuggested,
     bool? subtitles,
+    Map<int, PhraseUpgrade>? upgrades,
     bool? handsFree,
     Object? draft = _unset,
     Object? failure = _unset,
@@ -146,6 +153,7 @@ final class ConversationState {
         : speechIssue as SpeechIssue?,
     hintSuggested: hintSuggested ?? this.hintSuggested,
     subtitles: subtitles ?? this.subtitles,
+    upgrades: upgrades ?? this.upgrades,
     handsFree: handsFree ?? this.handsFree,
     draft: identical(draft, _unset) ? this.draft : draft as String?,
     failure: identical(failure, _unset)
@@ -223,6 +231,9 @@ class ConversationController extends Notifier<ConversationState> {
   bool _autoBargeIn = false;
   bool _cancelWatch = false;
 
+  /// Show a more natural version under each learner line (settings).
+  bool _inlineUpgrade = false;
+
   /// Bumped when the learner takes the floor: the reply being read stops
   /// there, even while more of it streams in.
   int _hush = 0;
@@ -267,6 +278,7 @@ class ConversationController extends Notifier<ConversationState> {
     final handsFree = await _settings.read(SettingKeys.handsFree) != 'false';
     _confirmSpeech = await _settings.read(SettingKeys.confirmSpeech) == 'true';
     _autoBargeIn = await _settings.read(SettingKeys.autoBargeIn) == 'true';
+    _inlineUpgrade = await _settings.read(SettingKeys.inlineUpgrade) == 'true';
     if (!ref.mounted) return;
     state = state.copyWith(signedIn: signedIn, handsFree: handsFree);
     if (!signedIn) return;
@@ -352,6 +364,12 @@ class ConversationController extends Notifier<ConversationState> {
     await _takeFloor();
     if (!_dispatch(const TextSubmitted())) return;
     await _learnerTurn(message, speechMs: speechMs);
+  }
+
+  /// Puts [text] in the input box (e.g. from "In English?") to send or say.
+  void useDraft(String text) {
+    _draftSpeechMs = null;
+    state = state.copyWith(draft: text);
   }
 
   /// Quick action (hint, repeat, slower, correct, change topic).
@@ -679,8 +697,33 @@ class ConversationController extends Notifier<ConversationState> {
 
   Future<void> _learnerTurn(String text, {int? speechMs}) async {
     _policy.learnerSpoke();
-    await _saveTurn(ConversationTurn(Speaker.user, text), speechMs: speechMs);
+    final question = state.turns
+        .where((t) => t.speaker == Speaker.assistant)
+        .lastOrNull
+        ?.text;
+    final id = await _saveTurn(
+      ConversationTurn(Speaker.user, text),
+      speechMs: speechMs,
+    );
+    if (_inlineUpgrade && id != null) {
+      unawaited(_upgrade(id, text, question));
+    }
     await _startReply();
+  }
+
+  /// Asks, beside the reply, for a more natural version of [text]. Failures
+  /// only mean nothing is shown.
+  Future<void> _upgrade(int id, String text, String? question) async {
+    final model = _model;
+    if (model == null || text.split(RegExp(r'\s+')).length < 3) return;
+    try {
+      final up = await PhraseCoach(_llm)
+          .upgrade(model: model, sentence: text, context: question);
+      if (up == null || !ref.mounted) return;
+      state = state.copyWith(upgrades: {...state.upgrades, id: up});
+    } on ProviderException catch (e) {
+      _log.info('upgrade skipped: ${e.failure.name}');
+    }
   }
 
   /// Shows the turn (in place of [replacing], if given), stores it and

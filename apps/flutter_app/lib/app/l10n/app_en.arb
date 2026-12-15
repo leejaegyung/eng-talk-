@@ -390,5 +390,16 @@
   "settingsEndWaitLong": "Long 3.5 s",
   "settingsSpeechRate": "Coach speaking speed",
   "settingsSpeechRateNote": "The \"slower\" button reads slower than the speed you pick.",
-  "settingsSpeechRateValue": "{rate}×"
+  "settingsSpeechRateValue": "{rate}×",
+  "conversationSayIt": "In English?",
+  "sayItTitle": "How do I say this in English?",
+  "sayItHint": "Write what you want to say, in Korean",
+  "sayItKeyboardMic": "You can also dictate with your keyboard's mic.",
+  "sayItAsk": "Put it in English",
+  "sayItUse": "Answer with this",
+  "sayItFailed": "Couldn't do it. Please try again.",
+  "sayItReady": "It's in the input box. Send it, or say it out loud with 🎤.",
+  "conversationUpgrade": "More natural: {better}",
+  "settingsInlineUpgrade": "Show a more natural version as I talk",
+  "settingsInlineUpgradeNote": "Shows a fixed sentence under what you said. Uses a bit more of your plan."
 }
