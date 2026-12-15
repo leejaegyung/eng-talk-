@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:speaking_coach/app/providers.dart';
+import 'package:speaking_coach/domain/audio/end_wait.dart';
 import 'package:speaking_coach/domain/providers/provider_failure.dart';
 import 'package:speaking_coach/domain/settings/settings_store.dart';
 import 'package:speaking_coach/features/settings/settings_controller.dart';
@@ -91,5 +92,14 @@ void main() {
     container = make();
     await pumpEventQueue();
     expect(state().speakReplies, isFalse);
+  });
+
+  test('end-of-speech wait is saved and restored', () async {
+    expect(state().endWait, EndWait.normal);
+    await ctrl().setEndWait(EndWait.short);
+    expect(settings.values[SettingKeys.endWait], 'short');
+    container = make();
+    await pumpEventQueue();
+    expect(state().endWait, EndWait.short);
   });
 }

@@ -382,5 +382,10 @@
   "settingsCheckUpdate": "Check for updates",
   "settingsUpToDate": "{version} · Up to date",
   "settingsUpdateUnknown": "{version} · Couldn't check. Check your internet connection.",
-  "homePlacementPick": "Know your level? Pick it. You can take the test any time later."
+  "homePlacementPick": "Know your level? Pick it. You can take the test any time later.",
+  "settingsEndWait": "Wait after I stop talking",
+  "settingsEndWaitNote": "Sends after this much silence. Shorter gets replies sooner but may cut you off while you think.",
+  "settingsEndWaitShort": "Short 1.5 s",
+  "settingsEndWaitNormal": "Normal 2.5 s",
+  "settingsEndWaitLong": "Long 3.5 s"
 }

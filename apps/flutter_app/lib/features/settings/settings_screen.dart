@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/l10n/gen/app_localizations.dart';
+import '../../domain/audio/end_wait.dart';
 import '../../domain/settings/settings_store.dart';
 import '../common/failure_text.dart';
 import '../common/goal_picker.dart';
@@ -155,6 +156,33 @@ class SettingsScreen extends ConsumerWidget {
                 subtitle: Text(l10n.settingsAutoBargeInNote),
                 value: s.autoBargeIn,
                 onChanged: s.handsFree ? ctrl.setAutoBargeIn : null,
+              ),
+              ListTile(
+                leading: const Icon(Icons.timer_outlined),
+                title: Text(l10n.settingsEndWait),
+                subtitle: Text(l10n.settingsEndWaitNote),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(72, 0, 16, 8),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: SegmentedButton<EndWait>(
+                    segments: [
+                      for (final w in EndWait.values)
+                        ButtonSegment(
+                          value: w,
+                          label: Text(switch (w) {
+                            EndWait.short => l10n.settingsEndWaitShort,
+                            EndWait.normal => l10n.settingsEndWaitNormal,
+                            EndWait.long => l10n.settingsEndWaitLong,
+                          }),
+                        ),
+                    ],
+                    selected: {s.endWait},
+                    showSelectedIcon: false,
+                    onSelectionChanged: (v) => ctrl.setEndWait(v.single),
+                  ),
+                ),
               ),
               SwitchListTile(
                 secondary: const Icon(Icons.edit_note),

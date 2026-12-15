@@ -31,6 +31,7 @@ import '../data/update/platform_updaters.dart';
 import '../data/update/release_feeds.dart';
 import '../data/vault/secure_storage_vault.dart';
 import '../domain/audio/audio_io.dart';
+import '../domain/audio/end_wait.dart';
 import '../domain/audio/speech_io.dart';
 import '../domain/credentials/credential_vault.dart';
 import '../domain/credentials/provider_account.dart';
@@ -115,9 +116,12 @@ final speechInputProvider = Provider<SpeechInput>((ref) {
   final account = ref.watch(geminiAccountProvider);
   final selectModel = ref.watch(geminiModelSelectorProvider);
   String? model;
+  Future<Duration> endSilence() async =>
+      EndWait.parse(await settings.read(SettingKeys.endWait)).silence;
   return SwitchingSpeechInput(
-    device: OsSpeechInput(),
+    device: OsSpeechInput(endSilence: endSilence),
     recorded: RecordedSpeechInput(
+      endSilence: endSilence,
       audio: ref.watch(audioInputProvider),
       transcribe: (wav, {context = const []}) async => gemini.transcribe(
         model: model ??= await selectModel(),

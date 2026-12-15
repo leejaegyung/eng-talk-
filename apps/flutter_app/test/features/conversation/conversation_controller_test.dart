@@ -239,6 +239,56 @@ void main() {
     expect(state().pauseReason, PauseReason.user);
   });
 
+  test('a long reply is read aloud before the rest has arrived', () async {
+    final gate = Completer<void>();
+    ai
+      ..gate = gate.future
+      ..reply = const [
+        TextDelta('That sounds like a really fun weekend. Badminton '),
+        TextDelta('is great exercise. Who won?'),
+      ];
+    voice.spoken.clear();
+    final sending = ctrl().send('I played badminton.');
+    await pumpEventQueue();
+    expect(voice.spoken, ['That sounds like a really fun weekend.']);
+
+    gate.complete();
+    await sending;
+    expect(voice.spoken, [
+      'That sounds like a really fun weekend.',
+      'Badminton is great exercise.',
+      'Who won?',
+    ]);
+    final saved = (await repo.load(state().sessionId!))!;
+    expect(
+      saved.turns.last.text,
+      'That sounds like a really fun weekend. Badminton is great exercise. '
+      'Who won?',
+    );
+    expect(saved.turns.last.speechMs, isNotNull);
+    expect(state().phase, SessionPhase.listening);
+  });
+
+  test('paused while reading: the rest of the reply is not read', () async {
+    final gate = Completer<void>();
+    ai
+      ..gate = gate.future
+      ..reply = const [
+        TextDelta('That sounds like a really fun weekend. Badminton '),
+        TextDelta('is great exercise. Who won?'),
+      ];
+    voice
+      ..spoken.clear()
+      ..hold = Completer();
+    final sending = ctrl().send('I played badminton.');
+    await pumpEventQueue();
+    expect(voice.spoken, ['That sounds like a really fun weekend.']);
+    await ctrl().pause();
+    gate.complete();
+    await sending;
+    expect(voice.spoken, ['That sounds like a really fun weekend.']);
+  });
+
   test('paused mid-reply: fragment dropped, asked again on resume', () async {
     final gate = Completer<void>();
     ai.gate = gate.future;

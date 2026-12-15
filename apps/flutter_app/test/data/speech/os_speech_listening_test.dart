@@ -151,6 +151,22 @@ void main() {
   });
 
   test(
+    'Android: no restart once the end silence since the last words is over',
+    () async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      mic = OsSpeechInput(
+        endSilence: () async => const Duration(milliseconds: 300),
+      );
+      platform.segments.addAll([
+        (partials: ['I usually'], finals: [('I usually go hiking', 0.8)]),
+        (partials: ['with my'], finals: [('with my friends', 0.8)]),
+      ]);
+      expect(await mic.listenOnce(), 'I usually go hiking');
+      expect(platform.listens, 1, reason: 'the short wait was used up');
+    },
+  );
+
+  test(
     'Android: a stop by the learner ends it after the current part',
     () async {
       debugDefaultTargetPlatformOverride = TargetPlatform.android;

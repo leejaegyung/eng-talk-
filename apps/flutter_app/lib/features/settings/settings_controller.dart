@@ -7,6 +7,7 @@ import '../../app/app_language.dart';
 import '../../app/providers.dart';
 import '../../core/logging/app_logger.dart';
 import '../../core/platform/platform_info.dart';
+import '../../domain/audio/end_wait.dart';
 import '../../domain/credentials/provider_account.dart';
 import '../../domain/providers/provider_failure.dart';
 import '../../domain/sessions/export.dart';
@@ -26,6 +27,7 @@ final class SettingsState {
     this.confirmSpeech = false,
     this.autoBargeIn = false,
     this.reviewRepeats = 5,
+    this.endWait = EndWait.normal,
     this.exportedTo,
     this.cleared = false,
     this.errorCount = 0,
@@ -45,6 +47,9 @@ final class SettingsState {
   final bool confirmSpeech;
   final bool autoBargeIn;
   final int reviewRepeats;
+
+  /// Silence after the learner's words that ends their turn.
+  final EndWait endWait;
 
   /// Where the last export was saved.
   final String? exportedTo;
@@ -69,6 +74,7 @@ final class SettingsState {
     bool? confirmSpeech,
     bool? autoBargeIn,
     int? reviewRepeats,
+    EndWait? endWait,
     String? exportedTo,
     bool? cleared,
     int? errorCount,
@@ -86,6 +92,7 @@ final class SettingsState {
     confirmSpeech: confirmSpeech ?? this.confirmSpeech,
     autoBargeIn: autoBargeIn ?? this.autoBargeIn,
     reviewRepeats: reviewRepeats ?? this.reviewRepeats,
+    endWait: endWait ?? this.endWait,
     exportedTo: exportedTo ?? this.exportedTo,
     cleared: cleared ?? this.cleared,
     errorCount: errorCount ?? this.errorCount,
@@ -124,6 +131,7 @@ class SettingsController extends Notifier<SettingsState> {
     final repeats = int.tryParse(
       await _store.read(SettingKeys.reviewRepeats) ?? '',
     );
+    final endWait = EndWait.parse(await _store.read(SettingKeys.endWait));
     final signedIn = await _account.isSignedIn();
     final errors = (await ref.read(errorJournalProvider).entries()).length;
     if (!ref.mounted) return;
@@ -136,6 +144,7 @@ class SettingsController extends Notifier<SettingsState> {
       reviewRepeats: reviewRepeatOptions.contains(repeats)
           ? repeats
           : reviewRepeatOptions.first,
+      endWait: endWait,
       errorCount: errors,
     );
     if (signedIn) await checkConnection();
@@ -266,6 +275,11 @@ class SettingsController extends Notifier<SettingsState> {
   Future<void> setReviewRepeats(int n) async {
     state = state.copyWith(reviewRepeats: n);
     await _store.write(SettingKeys.reviewRepeats, '$n');
+  }
+
+  Future<void> setEndWait(EndWait wait) async {
+    state = state.copyWith(endWait: wait);
+    await _store.write(SettingKeys.endWait, wait.name);
   }
 
   Future<void> setAutoBargeIn(bool on) async {

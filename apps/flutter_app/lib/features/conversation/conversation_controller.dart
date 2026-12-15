@@ -11,6 +11,7 @@ import '../../domain/audio/voiced_time.dart';
 import '../../domain/conversation/conversation_policy.dart';
 import '../../domain/conversation/conversation_session_controller.dart';
 import '../../domain/conversation/prompt_composer.dart';
+import '../../domain/conversation/reply_speech.dart';
 import '../../domain/conversation/session_enums.dart';
 import '../../domain/conversation/session_types.dart';
 import '../../domain/credentials/provider_account.dart';
@@ -778,6 +779,37 @@ class ConversationController extends Notifier<ConversationState> {
         _machine.state.turn == turn &&
         (state.phase == SessionPhase.processing ||
             state.phase == SessionPhase.aiSpeaking);
+
+    // Read aloud sentence by sentence while the rest streams in, so the
+    // learner hears the start of the reply without waiting for all of it.
+    final speech = ReplySpeechBuffer();
+    final spoken = Completer<void>();
+    var speaking = false;
+    var replyDone = false;
+    DateTime? spokenAt;
+    void speakNext() {
+      if (speaking || spoken.isCompleted) return;
+      final part = _speakReplies && current()
+          ? speech.take(end: replyDone)
+          : null;
+      if (part == null) {
+        if (replyDone || !current()) spoken.complete();
+        return;
+      }
+      speaking = true;
+      spokenAt ??= _now();
+      unawaited(() async {
+        try {
+          await _voice.speak(part, slow: _policy.slower);
+        } on Object catch (e) {
+          _log.warning('speak failed: ${e.runtimeType}');
+        } finally {
+          speaking = false;
+          speakNext();
+        }
+      }());
+    }
+
     _streamingNotes = notes;
     try {
       await for (final chunk in _llm.streamChat(
@@ -794,6 +826,8 @@ class ConversationController extends Notifier<ConversationState> {
             _dispatch(ResponseStarted(turn: turn));
           }
           text.write(delta);
+          speech.add(delta);
+          speakNext();
           final line = ConversationTurn(Speaker.assistant, text.toString());
           state = state.copyWith(
             turns: [
@@ -821,6 +855,8 @@ class ConversationController extends Notifier<ConversationState> {
       _pendingNotes = null;
       final reply = text.toString().trim();
       if (!started) _dispatch(ResponseStarted(turn: turn));
+      replyDone = true;
+      speakNext();
       if (reply.isNotEmpty) {
         int? spokenMs;
         if (_speakReplies && current()) {
@@ -828,9 +864,10 @@ class ConversationController extends Notifier<ConversationState> {
           final watching = _autoBargeIn && state.handsFree && !_confirmSpeech
               ? _listen(watch: true)
               : null;
-          final spokenAt = _now();
-          await _voice.speak(reply, slow: _policy.slower);
-          spokenMs = _now().difference(spokenAt).inMilliseconds;
+          await spoken.future;
+          if (spokenAt case final at?) {
+            spokenMs = _now().difference(at).inMilliseconds;
+          }
           if (watching != null && state.phase == SessionPhase.aiSpeaking) {
             // Nobody spoke over it: end the watch before listening again.
             _cancelWatch = true;
@@ -849,6 +886,8 @@ class ConversationController extends Notifier<ConversationState> {
       if (_dispatch(ResponseEnded(turn: turn))) _afterAssistantTurn();
     } on ProviderException catch (e) {
       _streamingNotes = null;
+      // Don't keep reading a reply that failed half way.
+      if (spokenAt != null) await _voice.stop();
       if (ref.mounted) {
         state = state.copyWith(
           turns: [

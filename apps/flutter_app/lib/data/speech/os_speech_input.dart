@@ -7,18 +7,22 @@ import 'package:speech_to_text/speech_to_text.dart';
 import '../../core/logging/app_logger.dart';
 import '../../core/platform/platform_info.dart';
 import '../../domain/audio/alternate_choice.dart';
+import '../../domain/audio/end_wait.dart';
 import '../../domain/audio/speech_io.dart';
 
 /// [SpeechInput] through the platform recognizer (free). Recognition may run
 /// on the OS vendor's servers depending on platform settings.
 class OsSpeechInput implements SpeechInput {
+  /// [endSilence]: after the first words, this much silence ends the turn
+  /// (settings, read per listen). The plugin's own pause timer isn't used:
+  /// it also counts the thinking time before the first word, so the mic
+  /// went off before learners started (user report 2026-10-18).
+  OsSpeechInput({Future<Duration> Function()? endSilence})
+    : _endSilenceOf = endSilence ?? (() async => EndWait.normal.silence);
+
   static const _log = AppLogger('speech.input');
 
-  /// After the first words, this much silence ends the turn. The plugin's
-  /// own pause timer isn't used: it also counts the thinking time before the
-  /// first word, so the mic went off before learners started (user report
-  /// 2026-10-18).
-  static const _endSilence = Duration(milliseconds: 2500);
+  final Future<Duration> Function() _endSilenceOf;
   static const _listenFor = Duration(seconds: 60);
 
   /// Android reports "not listening" before the final result arrives; the
@@ -27,9 +31,12 @@ class OsSpeechInput implements SpeechInput {
 
   /// Android ends recognition after a second or two of silence, whatever
   /// was asked, which cuts learners off mid-thought. After such a stop the
-  /// recognizer is started again; the turn ends only if no new words come
-  /// within this window.
-  static const _resumeWindow = Duration(milliseconds: 1800);
+  /// recognizer is started again for what is left of the end silence
+  /// (counted from the last words, so the stop and restart don't add to
+  /// it), but for at least [_resumeFloor]; under [_resumeMin] left, the
+  /// turn ends.
+  static const _resumeMin = Duration(milliseconds: 400);
+  static const _resumeFloor = Duration(milliseconds: 800);
 
   final SpeechToText _stt = SpeechToText();
 
@@ -65,6 +72,7 @@ class OsSpeechInput implements SpeechInput {
     Duration startTimeout = const Duration(seconds: 8),
   }) async {
     if (!await ensureAvailable()) return '';
+    final endSilence = await _endSilenceOf();
     _active = this;
     _stopRequested = false;
     lastIssue = null;
@@ -72,7 +80,8 @@ class OsSpeechInput implements SpeechInput {
     String joined([String current = '']) =>
         [...parts, if (current.isNotEmpty) current].join(' ');
 
-    var resuming = false;
+    Duration? resumeWithin;
+    DateTime? lastWordsAt;
     // Thinking time is ours to give: recognizers give up on silence sooner
     // (Chrome ~8 s, Android ~5 s), so they are restarted until it's used up.
     final waitUntil = DateTime.now().add(startTimeout);
@@ -82,9 +91,11 @@ class OsSpeechInput implements SpeechInput {
         onPartial: (p) => onPartial?.call(joined(p)),
         onLevel: onLevel,
         hints: [...hints, ...parts],
+        endSilence: endSilence,
+        onWords: () => lastWordsAt = DateTime.now(),
         // Resuming after a stop the recognizer made itself: nothing new
         // within the window means the learner has finished.
-        startWithin: resuming ? _resumeWindow : remaining,
+        startWithin: resumeWithin ?? remaining,
       );
       // Let the recognizer wind down before listening again: a late final
       // result still updates this part, and a late "done" can't end the
@@ -110,9 +121,12 @@ class OsSpeechInput implements SpeechInput {
           !segment.endedBySilence &&
           (lastIssue == null || lastIssue == SpeechIssue.noSpeech);
       if (!keepGoing) break;
+      final left =
+          endSilence - DateTime.now().difference(lastWordsAt ?? DateTime.now());
+      if (left < _resumeMin) break;
       // A silence after real words is not a problem to report.
       lastIssue = null;
-      resuming = true;
+      resumeWithin = left < _resumeFloor ? _resumeFloor : left;
     }
     if (parts.isNotEmpty && lastIssue == SpeechIssue.noSpeech) {
       lastIssue = null;
@@ -126,6 +140,8 @@ class OsSpeechInput implements SpeechInput {
     required void Function(String partial) onPartial,
     void Function(double level)? onLevel,
     required List<String> hints,
+    required Duration endSilence,
+    required void Function() onWords,
     required Duration startWithin,
   }) async {
     final segment = _current = _Segment(++_segments, hints);
@@ -135,8 +151,13 @@ class OsSpeechInput implements SpeechInput {
     await _stt.listen(
       onResult: (SpeechRecognitionResult r) {
         if (identical(segment, _current) && r.recognizedWords.isNotEmpty) {
+          // A final result comes after the silence, not with new words.
+          if (!r.finalResult && r.recognizedWords != segment.lastWords) {
+            segment.lastWords = r.recognizedWords;
+            onWords();
+          }
           timer.cancel();
-          timer = Timer(_endSilence, () {
+          timer = Timer(endSilence, () {
             segment.endedBySilence = true;
             unawaited(_stt.stop());
           });
@@ -250,6 +271,9 @@ class _Segment {
 
   /// Ended by our silence timer (the learner stopped), not the recognizer.
   bool endedBySilence = false;
+
+  /// The latest partial words, to notice new ones.
+  String lastWords = '';
   String _committed = '';
   String _current = '';
 

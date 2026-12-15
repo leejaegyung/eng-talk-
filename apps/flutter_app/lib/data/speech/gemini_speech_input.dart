@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import '../../core/logging/app_logger.dart';
 import '../../domain/audio/amplitude_vad.dart';
 import '../../domain/audio/audio_io.dart';
+import '../../domain/audio/end_wait.dart';
 import '../../domain/audio/speech_io.dart';
 import '../../domain/audio/wav.dart';
 import '../../domain/providers/provider_failure.dart';
@@ -20,12 +21,16 @@ typedef Transcriber = Future<String> Function(
 /// with a level-based voice detector, and sends the recording to a model
 /// for transcription. Audio lives only in memory for that request (S4).
 class RecordedSpeechInput implements SpeechInput {
-  RecordedSpeechInput({required this._audio, required this._transcribe});
+  RecordedSpeechInput({
+    required this._audio,
+    required this._transcribe,
+    Future<Duration> Function()? endSilence,
+  }) : _endSilenceOf = endSilence ?? (() async => EndWait.normal.silence);
 
   static const _log = AppLogger('speech.recorded');
 
-  /// Silence after speech that ends the answer.
-  static const _endSilence = Duration(milliseconds: 2500);
+  /// Silence after speech that ends the answer (settings).
+  final Future<Duration> Function() _endSilenceOf;
   static const _maxLength = Duration(seconds: 60);
 
   final AudioInput _audio;
@@ -49,11 +54,12 @@ class RecordedSpeechInput implements SpeechInput {
     lastIssue = null;
     _stopTapped = false;
     final stopped = _stopped = Completer<void>();
+    final endSilence = await _endSilenceOf();
     // A little more sensitive than the default: phone mics are often quiet.
     final vad = AmplitudeVad(
       startThresholdDb: -45,
       endThresholdDb: -50,
-      endSilence: _endSilence,
+      endSilence: endSilence,
     );
     final pcm = BytesBuilder(copy: false);
     Duration frameOf(int bytes) =>

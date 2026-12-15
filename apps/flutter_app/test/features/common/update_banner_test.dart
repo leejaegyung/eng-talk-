@@ -126,6 +126,8 @@ void main() {
     expect(find.text('0.9.0 · 최신 버전이에요'), findsOneWidget);
 
     feed.release = release('0.9.2');
+    await tester.ensureVisible(find.text('업데이트 확인'));
+    await settle(tester);
     await tester.tap(find.text('업데이트 확인'));
     await settle(tester);
     expect(feed.calls, 2);

@@ -1293,4 +1293,20 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get homePlacementPick => '레벨을 알고 있다면 직접 고르세요. 진단은 나중에도 할 수 있어요.';
+
+  @override
+  String get settingsEndWait => '말 끝 기다리는 시간';
+
+  @override
+  String get settingsEndWaitNote =>
+      '말을 멈추고 이만큼 조용하면 보내요. 짧을수록 답이 빨리 오지만, 생각하며 말할 때 중간에 끊길 수 있어요.';
+
+  @override
+  String get settingsEndWaitShort => '짧게 1.5초';
+
+  @override
+  String get settingsEndWaitNormal => '보통 2.5초';
+
+  @override
+  String get settingsEndWaitLong => '길게 3.5초';
 }

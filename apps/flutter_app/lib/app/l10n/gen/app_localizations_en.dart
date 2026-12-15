@@ -1337,4 +1337,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get homePlacementPick =>
       'Know your level? Pick it. You can take the test any time later.';
+
+  @override
+  String get settingsEndWait => 'Wait after I stop talking';
+
+  @override
+  String get settingsEndWaitNote =>
+      'Sends after this much silence. Shorter gets replies sooner but may cut you off while you think.';
+
+  @override
+  String get settingsEndWaitShort => 'Short 1.5 s';
+
+  @override
+  String get settingsEndWaitNormal => 'Normal 2.5 s';
+
+  @override
+  String get settingsEndWaitLong => 'Long 3.5 s';
 }

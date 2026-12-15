@@ -18,6 +18,14 @@ import '../helpers/fakes.dart';
 /// in-memory database.
 void main() {
   Future<void> tapText(WidgetTester tester, String text) async {
+    // Long lists build lazily: scroll until the item exists.
+    if (find.text(text).evaluate().isEmpty) {
+      await tester.scrollUntilVisible(
+        find.text(text),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+    }
     await tester.ensureVisible(find.text(text).first);
     await tester.tap(find.text(text).first);
     await settle(tester);

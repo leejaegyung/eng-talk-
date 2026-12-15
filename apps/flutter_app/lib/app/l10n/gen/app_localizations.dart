@@ -2395,6 +2395,36 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'레벨을 알고 있다면 직접 고르세요. 진단은 나중에도 할 수 있어요.'**
   String get homePlacementPick;
+
+  /// No description provided for @settingsEndWait.
+  ///
+  /// In ko, this message translates to:
+  /// **'말 끝 기다리는 시간'**
+  String get settingsEndWait;
+
+  /// No description provided for @settingsEndWaitNote.
+  ///
+  /// In ko, this message translates to:
+  /// **'말을 멈추고 이만큼 조용하면 보내요. 짧을수록 답이 빨리 오지만, 생각하며 말할 때 중간에 끊길 수 있어요.'**
+  String get settingsEndWaitNote;
+
+  /// No description provided for @settingsEndWaitShort.
+  ///
+  /// In ko, this message translates to:
+  /// **'짧게 1.5초'**
+  String get settingsEndWaitShort;
+
+  /// No description provided for @settingsEndWaitNormal.
+  ///
+  /// In ko, this message translates to:
+  /// **'보통 2.5초'**
+  String get settingsEndWaitNormal;
+
+  /// No description provided for @settingsEndWaitLong.
+  ///
+  /// In ko, this message translates to:
+  /// **'길게 3.5초'**
+  String get settingsEndWaitLong;
 }
 
 class _AppLocalizationsDelegate
