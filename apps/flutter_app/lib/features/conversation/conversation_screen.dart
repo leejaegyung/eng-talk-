@@ -324,7 +324,12 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                   ),
                 ),
                 const SizedBox(width: 12),
-                FilledButton(
+                // Tonal: the mic stays the one strong control here.
+                FilledButton.tonal(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: theme.colorScheme.primaryContainer,
+                    foregroundColor: theme.colorScheme.onPrimaryContainer,
+                  ),
                   onPressed: canAct ? _send : null,
                   child: Text(l10n.conversationSend),
                 ),
@@ -339,22 +344,36 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
     final live = s.active || s.paused;
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          l10n.conversationTitle(
-            modeName(l10n, s.setup.mode),
-            s.setup.level.label,
-          ),
-        ),
-        actions: [
-          if (live) ...[
-            Center(
-              child: Text(
+        // The clock leads; the mode is a small line under it, so a phone's
+        // bar of controls doesn't squeeze either to a single letter.
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (live)
+              Text(
                 _clock(s.elapsed),
                 style: theme.textTheme.titleMedium?.copyWith(
                   color: overTime ? theme.colorScheme.error : null,
+                  fontFeatures: const [FontFeature.tabularFigures()],
                 ),
               ),
+            Text(
+              l10n.conversationTitle(
+                modeName(l10n, s.setup.mode),
+                s.setup.level.label,
+              ),
+              overflow: TextOverflow.ellipsis,
+              style: live
+                  ? theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    )
+                  : null,
             ),
+          ],
+        ),
+        actions: [
+          if (live) ...[
             if (s.active) ...[
               IconButton(
                 tooltip: s.handsFree ? l10n.handsFreeOn : l10n.handsFreeOff,
@@ -451,13 +470,30 @@ class _Line extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              SelectableText(
-                '✨ ${l10n.conversationUpgrade(up.better)}',
-                textAlign: TextAlign.end,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: colors.onSurface,
-                  fontWeight: FontWeight.w500,
-                ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 6,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 2),
+                    child: Icon(
+                      Icons.auto_fix_high,
+                      size: 16,
+                      color: colors.primary,
+                    ),
+                  ),
+                  Flexible(
+                    child: SelectableText(
+                      l10n.conversationUpgrade(up.better),
+                      textAlign: TextAlign.end,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: colors.onSurface,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                ],
               ),
               if (up.whyKo case final why?)
                 Text(

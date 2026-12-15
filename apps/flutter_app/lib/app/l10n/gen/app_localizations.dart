@@ -716,13 +716,13 @@ abstract class AppLocalizations {
   /// No description provided for @conversationAiSpeaking.
   ///
   /// In ko, this message translates to:
-  /// **'AI가 말하는 중 — 🎤를 누르면 끊고 말할 수 있어요'**
+  /// **'AI가 말하는 중 — 마이크를 누르면 끊고 말할 수 있어요'**
   String get conversationAiSpeaking;
 
   /// No description provided for @conversationYourTurn.
   ///
   /// In ko, this message translates to:
-  /// **'내 차례예요. 🎤를 누르고 말해보세요'**
+  /// **'내 차례예요. 마이크를 누르고 말해보세요'**
   String get conversationYourTurn;
 
   /// No description provided for @conversationHint.
@@ -992,7 +992,7 @@ abstract class AppLocalizations {
   /// No description provided for @resultNotMeasured.
   ///
   /// In ko, this message translates to:
-  /// **'발화 시간은 🎤로 말하고 \'답변 소리로 듣기\'를 켰을 때만 추정해요.'**
+  /// **'발화 시간은 마이크로 말하고 \'답변 소리로 듣기\'를 켰을 때만 추정해요.'**
   String get resultNotMeasured;
 
   /// No description provided for @resultGenerating.
@@ -1190,7 +1190,7 @@ abstract class AppLocalizations {
   /// No description provided for @assessmentMicCheck.
   ///
   /// In ko, this message translates to:
-  /// **'마이크 확인: 🎤를 누르고 \"Hello, nice to meet you\"라고 말해보세요.'**
+  /// **'마이크 확인: 마이크를 누르고 \"Hello, nice to meet you\"라고 말해보세요.'**
   String get assessmentMicCheck;
 
   /// No description provided for @assessmentMicHeard.
@@ -1214,7 +1214,7 @@ abstract class AppLocalizations {
   /// No description provided for @assessmentAnswerHint.
   ///
   /// In ko, this message translates to:
-  /// **'🎤로 말하거나 영어로 입력하세요'**
+  /// **'마이크로 말하거나 영어로 입력하세요'**
   String get assessmentAnswerHint;
 
   /// No description provided for @assessmentNext.
@@ -1496,7 +1496,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeSpeechNote.
   ///
   /// In ko, this message translates to:
-  /// **'말한 시간은 🎤로 대화했을 때 음성 인식 타이밍으로 추정해요.'**
+  /// **'말한 시간은 마이크로 대화했을 때 음성 인식 타이밍으로 추정해요.'**
   String get homeSpeechNote;
 
   /// No description provided for @homeNextTopic.
@@ -1778,7 +1778,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsHandsFreeNote.
   ///
   /// In ko, this message translates to:
-  /// **'AI가 말을 마치면 🎤를 누르지 않아도 바로 들어요. 말이 없으면 두 번 뒤에 멈춰요.'**
+  /// **'AI가 말을 마치면 마이크를 누르지 않아도 바로 들어요. 말이 없으면 두 번 뒤에 멈춰요.'**
   String get settingsHandsFreeNote;
 
   /// No description provided for @conversationDraftHelp.
@@ -1874,19 +1874,19 @@ abstract class AppLocalizations {
   /// No description provided for @speechIssueAudio.
   ///
   /// In ko, this message translates to:
-  /// **'마이크 소리를 받을 수 없어요. 이어폰·마이크 연결을 확인한 뒤 🎤를 눌러 주세요.'**
+  /// **'마이크 소리를 받을 수 없어요. 이어폰·마이크 연결을 확인한 뒤 마이크 버튼을 눌러 주세요.'**
   String get speechIssueAudio;
 
   /// No description provided for @speechIssueBusy.
   ///
   /// In ko, this message translates to:
-  /// **'다른 앱이 음성 인식을 쓰고 있어요. 잠시 뒤 🎤를 눌러 주세요.'**
+  /// **'다른 앱이 음성 인식을 쓰고 있어요. 잠시 뒤 마이크를 눌러 주세요.'**
   String get speechIssueBusy;
 
   /// No description provided for @speechIssueOther.
   ///
   /// In ko, this message translates to:
-  /// **'음성 인식이 중간에 멈췄어요. 🎤를 다시 누르거나 입력해 주세요.'**
+  /// **'음성 인식이 중간에 멈췄어요. 마이크를 다시 누르거나 입력해 주세요.'**
   String get speechIssueOther;
 
   /// No description provided for @aiChoiceChatGpt.
@@ -2078,13 +2078,13 @@ abstract class AppLocalizations {
   /// No description provided for @setupAiTopic.
   ///
   /// In ko, this message translates to:
-  /// **'🎲 랜덤 (AI가 정해요)'**
+  /// **'랜덤 (AI가 정해요)'**
   String get setupAiTopic;
 
   /// No description provided for @setupAiScenario.
   ///
   /// In ko, this message translates to:
-  /// **'🎲 랜덤 상황 (AI가 정해요)'**
+  /// **'랜덤 상황 (AI가 정해요)'**
   String get setupAiScenario;
 
   /// No description provided for @setupAiTopicNote.
@@ -2486,7 +2486,7 @@ abstract class AppLocalizations {
   /// No description provided for @sayItReady.
   ///
   /// In ko, this message translates to:
-  /// **'입력칸에 넣었어요. 그대로 보내거나 🎤로 소리 내어 말해 보세요.'**
+  /// **'입력칸에 넣었어요. 그대로 보내거나 마이크로 소리 내어 말해 보세요.'**
   String get sayItReady;
 
   /// No description provided for @conversationUpgrade.
@@ -2554,6 +2554,12 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'오늘도 몇 분만 영어로 말해 볼까요?'**
   String get reminderBody;
+
+  /// No description provided for @homeStatsEmpty.
+  ///
+  /// In ko, this message translates to:
+  /// **'첫 대화를 마치면 말한 시간과 연속 학습이 여기에 쌓여요.'**
+  String get homeStatsEmpty;
 }
 
 class _AppLocalizationsDelegate

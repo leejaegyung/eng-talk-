@@ -399,10 +399,10 @@ void main() {
     await h.boot(tester);
     await tapText(tester, '대화 시작');
     await tapText(tester, '테마 대화');
-    await tapText(tester, '🎲 랜덤 (AI가 정해요)');
+    await tapText(tester, '랜덤 (AI가 정해요)');
     expect(find.textContaining('AI가 매번 다른 주제를 골라'), findsOneWidget);
     await tapText(tester, '상황 역할극');
-    await tapText(tester, '🎲 랜덤 상황 (AI가 정해요)');
+    await tapText(tester, '랜덤 상황 (AI가 정해요)');
     final start = find.widgetWithText(FilledButton, '대화 시작');
     await tester.ensureVisible(start);
     await tester.tap(start);
@@ -730,7 +730,7 @@ void main() {
     await tester.enterText(find.byType(TextField), 'I go to work by bus.');
     await tester.tap(find.widgetWithText(FilledButton, '보내기'));
     await settle(tester);
-    expect(find.text('✨ 더 자연스럽게: I went to work by bus.'), findsOneWidget);
+    expect(find.text('더 자연스럽게: I went to work by bus.'), findsOneWidget);
     expect(find.text('지난 일은 과거형'), findsOneWidget);
   });
 

@@ -120,6 +120,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
                   runSpacing: 8,
                   children: [
                     ChoiceChip(
+                      avatar: const Icon(Icons.shuffle, size: 18),
                       label: Text(l10n.setupAiScenario),
                       selected: s.aiTopic,
                       onSelected: (on) {
@@ -184,6 +185,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
                   runSpacing: 8,
                   children: [
                     ChoiceChip(
+                      avatar: const Icon(Icons.shuffle, size: 18),
                       label: Text(l10n.setupAiTopic),
                       selected: s.aiTopic,
                       onSelected: (on) {

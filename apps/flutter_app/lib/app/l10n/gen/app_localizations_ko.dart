@@ -362,10 +362,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get conversationThinking => '생각 중…';
 
   @override
-  String get conversationAiSpeaking => 'AI가 말하는 중 — 🎤를 누르면 끊고 말할 수 있어요';
+  String get conversationAiSpeaking => 'AI가 말하는 중 — 마이크를 누르면 끊고 말할 수 있어요';
 
   @override
-  String get conversationYourTurn => '내 차례예요. 🎤를 누르고 말해보세요';
+  String get conversationYourTurn => '내 차례예요. 마이크를 누르고 말해보세요';
 
   @override
   String get conversationHint => '힌트';
@@ -506,7 +506,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get resultEstimateNote => '음성 인식 타이밍으로 추정한 값이라 실제와 차이가 있을 수 있어요.';
 
   @override
-  String get resultNotMeasured => '발화 시간은 🎤로 말하고 \'답변 소리로 듣기\'를 켰을 때만 추정해요.';
+  String get resultNotMeasured => '발화 시간은 마이크로 말하고 \'답변 소리로 듣기\'를 켰을 때만 추정해요.';
 
   @override
   String get resultGenerating => '대화 내용으로 피드백을 만드는 중…';
@@ -611,7 +611,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get assessmentMicCheck =>
-      '마이크 확인: 🎤를 누르고 \"Hello, nice to meet you\"라고 말해보세요.';
+      '마이크 확인: 마이크를 누르고 \"Hello, nice to meet you\"라고 말해보세요.';
 
   @override
   String assessmentMicHeard(String text) {
@@ -628,7 +628,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get assessmentAnswerHint => '🎤로 말하거나 영어로 입력하세요';
+  String get assessmentAnswerHint => '마이크로 말하거나 영어로 입력하세요';
 
   @override
   String get assessmentNext => '다음';
@@ -784,7 +784,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeNoData => '—';
 
   @override
-  String get homeSpeechNote => '말한 시간은 🎤로 대화했을 때 음성 인식 타이밍으로 추정해요.';
+  String get homeSpeechNote => '말한 시간은 마이크로 대화했을 때 음성 인식 타이밍으로 추정해요.';
 
   @override
   String homeNextTopic(String topic) {
@@ -943,7 +943,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsHandsFreeNote =>
-      'AI가 말을 마치면 🎤를 누르지 않아도 바로 들어요. 말이 없으면 두 번 뒤에 멈춰요.';
+      'AI가 말을 마치면 마이크를 누르지 않아도 바로 들어요. 말이 없으면 두 번 뒤에 멈춰요.';
 
   @override
   String get conversationDraftHelp => '들린 문장이에요. 고칠 곳이 있으면 고친 뒤 보내기를 누르세요.';
@@ -1000,13 +1000,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get speechIssueAudio =>
-      '마이크 소리를 받을 수 없어요. 이어폰·마이크 연결을 확인한 뒤 🎤를 눌러 주세요.';
+      '마이크 소리를 받을 수 없어요. 이어폰·마이크 연결을 확인한 뒤 마이크 버튼을 눌러 주세요.';
 
   @override
-  String get speechIssueBusy => '다른 앱이 음성 인식을 쓰고 있어요. 잠시 뒤 🎤를 눌러 주세요.';
+  String get speechIssueBusy => '다른 앱이 음성 인식을 쓰고 있어요. 잠시 뒤 마이크를 눌러 주세요.';
 
   @override
-  String get speechIssueOther => '음성 인식이 중간에 멈췄어요. 🎤를 다시 누르거나 입력해 주세요.';
+  String get speechIssueOther => '음성 인식이 중간에 멈췄어요. 마이크를 다시 누르거나 입력해 주세요.';
 
   @override
   String get aiChoiceChatGpt => 'ChatGPT';
@@ -1116,10 +1116,10 @@ class AppLocalizationsKo extends AppLocalizations {
       '이 브라우저에서는 음성 인식을 쓸 수 없어요. 아이폰·아이패드는 Safari, 그 외에는 Chrome 최신 버전에서 열고 마이크를 허용해 주세요. 그동안은 입력해서 대화할 수 있어요.';
 
   @override
-  String get setupAiTopic => '🎲 랜덤 (AI가 정해요)';
+  String get setupAiTopic => '랜덤 (AI가 정해요)';
 
   @override
-  String get setupAiScenario => '🎲 랜덤 상황 (AI가 정해요)';
+  String get setupAiScenario => '랜덤 상황 (AI가 정해요)';
 
   @override
   String get setupAiTopicNote => '대화를 시작하면 AI가 매번 다른 주제를 골라 첫마디에 알려줘요.';
@@ -1343,7 +1343,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sayItFailed => '바꾸지 못했어요. 다시 시도해 주세요.';
 
   @override
-  String get sayItReady => '입력칸에 넣었어요. 그대로 보내거나 🎤로 소리 내어 말해 보세요.';
+  String get sayItReady => '입력칸에 넣었어요. 그대로 보내거나 마이크로 소리 내어 말해 보세요.';
 
   @override
   String conversationUpgrade(String better) {
@@ -1380,4 +1380,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get reminderBody => '오늘도 몇 분만 영어로 말해 볼까요?';
+
+  @override
+  String get homeStatsEmpty => '첫 대화를 마치면 말한 시간과 연속 학습이 여기에 쌓여요.';
 }

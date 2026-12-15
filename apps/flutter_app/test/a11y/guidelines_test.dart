@@ -1,5 +1,9 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:speaking_coach/app/router.dart';
 import 'package:speaking_coach/domain/settings/settings_store.dart';
 import 'package:speaking_coach/features/setup/setup_screen.dart';
 
@@ -75,7 +79,13 @@ void main() {
     await open(tester, find.byIcon(Icons.settings_outlined));
     await check(tester, 'settings');
     await open(tester, find.byType(BackButton));
-    await open(tester, find.text('복습할 문장'));
+    // New learners have no review row on home; open the (empty) screen.
+    unawaited(
+      ProviderScope.containerOf(tester.element(find.byType(Navigator).first))
+          .read(routerProvider)
+          .push(AppRoutes.review),
+    );
+    await settle(tester);
     await check(tester, 'review');
     handle.dispose();
   });

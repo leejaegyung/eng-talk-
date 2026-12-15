@@ -13,8 +13,9 @@ void main() {
     expect(find.text('오늘도 영어로 말해볼까요?'), findsOneWidget);
     expect(find.text('대화 시작'), findsOneWidget);
     expect(find.text('레벨 진단부터 해볼까요?'), findsOneWidget);
-    expect(find.text('오늘 말한 시간 (추정)'), findsOneWidget);
-    expect(find.text('—'), findsWidgets, reason: 'nothing measured yet');
+    // Nothing measured yet: a note instead of a card of dashes.
+    expect(find.text('오늘 말한 시간 (추정)'), findsNothing);
+    expect(find.text('첫 대화를 마치면 말한 시간과 연속 학습이 여기에 쌓여요.'), findsOneWidget);
     expect(find.text('끝나지 않은 대화가 있어요'), findsNothing);
   });
 

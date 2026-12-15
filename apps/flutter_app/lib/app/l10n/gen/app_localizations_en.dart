@@ -374,10 +374,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get conversationThinking => 'Thinking…';
 
   @override
-  String get conversationAiSpeaking => 'AI is speaking — tap 🎤 to cut in';
+  String get conversationAiSpeaking => 'AI is speaking — tap the mic to cut in';
 
   @override
-  String get conversationYourTurn => 'Your turn — tap 🎤 and speak';
+  String get conversationYourTurn => 'Your turn — tap the mic and speak';
 
   @override
   String get conversationHint => 'Hint';
@@ -523,7 +523,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resultNotMeasured =>
-      'Speaking time is estimated only when you talk with 🎤 and replies are read aloud.';
+      'Speaking time is estimated only when you talk with the mic and replies are read aloud.';
 
   @override
   String get resultGenerating => 'Making feedback from your conversation…';
@@ -631,7 +631,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get assessmentMicCheck =>
-      'Mic check: tap 🎤 and say \"Hello, nice to meet you\".';
+      'Mic check: tap the mic and say \"Hello, nice to meet you\".';
 
   @override
   String assessmentMicHeard(String text) {
@@ -648,7 +648,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get assessmentAnswerHint => 'Speak with 🎤 or type in English';
+  String get assessmentAnswerHint => 'Speak with the mic or type in English';
 
   @override
   String get assessmentNext => 'Next';
@@ -809,7 +809,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeSpeechNote =>
-      'Speaking time is estimated from speech-recognition timing when you talk with 🎤.';
+      'Speaking time is estimated from speech-recognition timing when you talk with the mic.';
 
   @override
   String homeNextTopic(String topic) {
@@ -971,7 +971,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsHandsFreeNote =>
-      'Listens as soon as the AI finishes, without tapping 🎤. Stops after two silent tries.';
+      'Listens as soon as the AI finishes, without tapping the mic. Stops after two silent tries.';
 
   @override
   String get conversationDraftHelp =>
@@ -1031,15 +1031,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get speechIssueAudio =>
-      'No sound from the microphone. Check your earphones or mic, then tap 🎤.';
+      'No sound from the microphone. Check your earphones or mic, then tap the mic button.';
 
   @override
   String get speechIssueBusy =>
-      'Another app is using speech recognition. Tap 🎤 again in a moment.';
+      'Another app is using speech recognition. Tap the mic again in a moment.';
 
   @override
   String get speechIssueOther =>
-      'Speech recognition stopped. Tap 🎤 again or type.';
+      'Speech recognition stopped. Tap the mic again or type.';
 
   @override
   String get aiChoiceChatGpt => 'ChatGPT';
@@ -1151,10 +1151,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Speech recognition isn\'t available in this browser. Open it in Safari on iPhone/iPad or the latest Chrome elsewhere, and allow the microphone. Meanwhile you can type.';
 
   @override
-  String get setupAiTopic => '🎲 Random (AI picks)';
+  String get setupAiTopic => 'Random (AI picks)';
 
   @override
-  String get setupAiScenario => '🎲 Random scenario (AI picks)';
+  String get setupAiScenario => 'Random scenario (AI picks)';
 
   @override
   String get setupAiTopicNote =>
@@ -1390,7 +1390,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sayItReady =>
-      'It\'s in the input box. Send it, or say it out loud with 🎤.';
+      'It\'s in the input box. Send it, or say it out loud with the mic.';
 
   @override
   String conversationUpgrade(String better) {
@@ -1430,4 +1430,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderBody => 'How about a few minutes of speaking today?';
+
+  @override
+  String get homeStatsEmpty =>
+      'Your speaking time and streak show here after your first conversation.';
 }

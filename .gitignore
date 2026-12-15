@@ -29,3 +29,6 @@ __pycache__/
 # Secrets
 .env
 .env.*
+
+# Design review screenshots (flutter test tool/screens --update-goldens)
+apps/flutter_app/tool/screens/out/

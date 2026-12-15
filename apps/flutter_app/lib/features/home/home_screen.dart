@@ -44,32 +44,21 @@ class HomeScreen extends ConsumerWidget {
         l10n.resultMinSec(d.inMinutes, d.inSeconds % 60);
 
     final stats = data?.stats;
+    // Numbers only, no decorative icons; nothing measured shows a dash.
     final tiles = stats == null
-        ? const <(String, String, IconData, Color, String?)>[]
+        ? const <(String, String)>[]
         : [
             (
               l10n.homeToday,
               stats.speechMeasured
                   ? minSec(stats.todaySpeech)
                   : l10n.homeNoData,
-              Icons.record_voice_over_outlined,
-              AppColors.blue,
-              null,
             ),
             (
               l10n.homeWeek,
               stats.speechMeasured ? minSec(stats.weekSpeech) : l10n.homeNoData,
-              Icons.calendar_view_week_outlined,
-              AppColors.green,
-              null,
             ),
-            (
-              l10n.homeStreak,
-              l10n.homeStreakDays(stats.streakDays),
-              Icons.local_fire_department_outlined,
-              AppColors.orange,
-              null,
-            ),
+            (l10n.homeStreak, l10n.homeStreakDays(stats.streakDays)),
             (
               l10n.homeCompleted,
               stats.completionRate == null
@@ -78,40 +67,18 @@ class HomeScreen extends ConsumerWidget {
                       stats.completed,
                       (stats.completionRate! * 100).round(),
                     ),
-              Icons.check_circle_outline,
-              AppColors.blue,
-              null,
             ),
             (
               l10n.homeAvgAnswer,
               stats.avgAnswerWords == null
                   ? l10n.homeNoData
                   : l10n.homeAvgWords(stats.avgAnswerWords!.toStringAsFixed(1)),
-              Icons.short_text,
-              AppColors.yellow,
-              null,
-            ),
-            (
-              l10n.homeReviews,
-              l10n.homeReviewCount(stats.reviewsDue),
-              Icons.replay_circle_filled_outlined,
-              AppColors.orange,
-              AppRoutes.review,
             ),
           ];
 
     return Scaffold(
       appBar: AppBar(
-        toolbarHeight: 72,
-        title: Row(
-          spacing: 12,
-          children: [
-            const _Logo(),
-            Flexible(
-              child: Text(l10n.appTitle, overflow: TextOverflow.ellipsis),
-            ),
-          ],
-        ),
+        title: Text(l10n.appTitle, overflow: TextOverflow.ellipsis),
         actions: [
           IconButton(
             tooltip: l10n.homeGrowth,
@@ -140,31 +107,15 @@ class HomeScreen extends ConsumerWidget {
               const UpdateBanner(),
               if (data?.unfinished case final u?)
                 Card(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(kRadius),
-                    side: BorderSide(color: theme.colorScheme.secondary),
-                  ),
-                  color: theme.colorScheme.secondaryContainer,
                   child: Padding(
                     padding: const EdgeInsets.all(16),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       spacing: 8,
                       children: [
-                        Row(
-                          spacing: 8,
-                          children: [
-                            Icon(
-                              Icons.play_circle_fill,
-                              color: theme.colorScheme.secondary,
-                            ),
-                            Expanded(
-                              child: Text(
-                                l10n.homeUnfinished,
-                                style: theme.textTheme.titleMedium,
-                              ),
-                            ),
-                          ],
+                        Text(
+                          l10n.homeUnfinished,
+                          style: theme.textTheme.titleMedium,
                         ),
                         Text(
                           [
@@ -172,16 +123,16 @@ class HomeScreen extends ConsumerWidget {
                             ?u.setup.topic,
                             l10n.historyAnswers(u.userTurns),
                           ].join(' · '),
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
                         ),
+                        const SizedBox(height: 4),
                         Wrap(
                           spacing: 8,
                           runSpacing: 8,
                           children: [
                             FilledButton(
-                              style: FilledButton.styleFrom(
-                                backgroundColor: theme.colorScheme.secondary,
-                                foregroundColor: theme.colorScheme.onSecondary,
-                              ),
                               onPressed: () {
                                 ref
                                     .read(conversationRequestProvider.notifier)
@@ -191,12 +142,6 @@ class HomeScreen extends ConsumerWidget {
                               child: Text(l10n.homeResume),
                             ),
                             OutlinedButton(
-                              style: OutlinedButton.styleFrom(
-                                foregroundColor: theme.colorScheme.onSurface,
-                                side: BorderSide(
-                                  color: theme.colorScheme.outline,
-                                ),
-                              ),
                               onPressed: () async {
                                 await closeUnfinished(ref, u);
                                 if (context.mounted) {
@@ -209,72 +154,6 @@ class HomeScreen extends ConsumerWidget {
                         ),
                       ],
                     ),
-                  ),
-                ),
-              if (data != null && !data.placed)
-                Card(
-                  color: theme.colorScheme.tertiaryContainer,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(kRadius),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      ListTile(
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 8,
-                        ),
-                        leading: const _Badge(
-                          icon: Icons.assignment_outlined,
-                          color: AppColors.yellow,
-                        ),
-                        title: Text(
-                          l10n.homePlacementTitle,
-                          style: theme.textTheme.titleMedium,
-                        ),
-                        subtitle: Text(l10n.homePlacementBody),
-                        trailing: FilledButton(
-                          onPressed: () => context.push(AppRoutes.assessment),
-                          child: Text(l10n.homePlacementStart),
-                        ),
-                      ),
-                      // Picking a level by hand also settles it (the test
-                      // stays on home as "test my level again").
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          spacing: 8,
-                          children: [
-                            Text(
-                              l10n.homePlacementPick,
-                              style: theme.textTheme.bodySmall,
-                            ),
-                            Wrap(
-                              spacing: 8,
-                              runSpacing: 8,
-                              children: [
-                                for (final l in LearnerLevel.values)
-                                  OutlinedButton(
-                                    style: OutlinedButton.styleFrom(
-                                      foregroundColor:
-                                          theme.colorScheme.onTertiaryContainer,
-                                      side: BorderSide(
-                                        color: theme.colorScheme.outline,
-                                      ),
-                                    ),
-                                    onPressed: () => ref
-                                        .read(setupProvider.notifier)
-                                        .setLevel(l),
-                                    child: Text(l.label),
-                                  ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
                   ),
                 ),
               const SizedBox(height: 8),
@@ -320,63 +199,131 @@ class HomeScreen extends ConsumerWidget {
                   context.push(AppRoutes.conversation);
                 },
               ),
-              const SizedBox(height: 24),
-              LayoutBuilder(
-                builder: (context, constraints) {
-                  final columns = constraints.maxWidth > 520 ? 3 : 2;
-                  final width =
-                      (constraints.maxWidth - 12 * (columns - 1)) / columns;
-                  return Wrap(
-                    spacing: 12,
-                    runSpacing: 12,
-                    children: [
-                      for (final (label, value, icon, accent, route) in tiles)
-                        SizedBox(
-                          width: width,
-                          child: Card(
-                            margin: EdgeInsets.zero,
-                            child: InkWell(
-                              onTap: route == null
-                                  ? null
-                                  : () => context.push(route),
-                              child: Padding(
-                                padding: const EdgeInsets.all(14),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  spacing: 6,
-                                  children: [
-                                    _Badge(icon: icon, color: accent),
-                                    const SizedBox(height: 2),
-                                    Text(
-                                      label,
-                                      style: theme.textTheme.bodySmall
-                                          ?.copyWith(
-                                            color: theme
-                                                .colorScheme
-                                                .onSurfaceVariant,
-                                          ),
-                                    ),
-                                    Text(
-                                      value,
-                                      style: theme.textTheme.titleMedium,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
+              const SizedBox(height: 12),
+              if (data != null && !data.placed)
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 8,
+                      children: [
+                        Text(
+                          l10n.homePlacementTitle,
+                          style: theme.textTheme.titleMedium,
+                        ),
+                        Text(
+                          l10n.homePlacementBody,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
                           ),
                         ),
-                    ],
-                  );
-                },
-              ),
-              const SizedBox(height: 8),
-              Text(
-                l10n.homeSpeechNote,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          // One filled button a screen: starting to talk.
+                          child: OutlinedButton(
+                            onPressed: () => context.push(AppRoutes.assessment),
+                            child: Text(l10n.homePlacementStart),
+                          ),
+                        ),
+                        const Divider(height: 24),
+                        // Picking a level by hand also settles it (the test
+                        // stays on home as "test my level again").
+                        Text(
+                          l10n.homePlacementPick,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            for (final l in LearnerLevel.values)
+                              OutlinedButton(
+                                style: OutlinedButton.styleFrom(
+                                  minimumSize: const Size(56, 44),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 16,
+                                  ),
+                                ),
+                                onPressed: () => ref
+                                    .read(setupProvider.notifier)
+                                    .setLevel(l),
+                                child: Text(l.label),
+                              ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
+              const SizedBox(height: 16),
+              if (stats != null && stats.finished == 0 && stats.reviewsDue == 0)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: Text(
+                    l10n.homeStatsEmpty,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                )
+              else if (stats != null)
+                Card(
+                  child: Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+                        child: LayoutBuilder(
+                          builder: (context, constraints) {
+                            final columns = constraints.maxWidth > 520 ? 3 : 2;
+                            final width = constraints.maxWidth / columns;
+                            return Wrap(
+                              runSpacing: 16,
+                              children: [
+                                for (final (label, value) in tiles)
+                                  SizedBox(
+                                    width: width,
+                                    child: _Stat(label: label, value: value),
+                                  ),
+                              ],
+                            );
+                          },
+                        ),
+                      ),
+                      const Divider(height: 24),
+                      ListTile(
+                        title: Text(l10n.homeReviews),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          spacing: 4,
+                          children: [
+                            Text(
+                              l10n.homeReviewCount(stats.reviewsDue),
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                color: stats.reviewsDue > 0
+                                    ? theme.colorScheme.primary
+                                    : null,
+                              ),
+                            ),
+                            const Icon(Icons.chevron_right),
+                          ],
+                        ),
+                        onTap: () => context.push(AppRoutes.review),
+                      ),
+                    ],
+                  ),
+                ),
+              if (stats != null && stats.finished > 0) ...[
+                const SizedBox(height: 8),
+                Text(
+                  l10n.homeSpeechNote,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
               const SizedBox(height: 8),
               Align(
                 alignment: Alignment.centerLeft,
@@ -388,10 +335,13 @@ class HomeScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 8),
               if (data?.placed ?? false)
-                TextButton.icon(
-                  onPressed: () => context.push(AppRoutes.assessment),
-                  icon: const Icon(Icons.assignment_outlined),
-                  label: Text(l10n.homePlacementAgain),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    onPressed: () => context.push(AppRoutes.assessment),
+                    icon: const Icon(Icons.assignment_outlined),
+                    label: Text(l10n.homePlacementAgain),
+                  ),
                 ),
               // Developer labs: debug builds only, and they need native
               // audio and files.
@@ -424,42 +374,41 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-/// Round app mark, after the kit's logo badge.
-class _Logo extends StatelessWidget {
-  const _Logo();
+/// One recorded number with its label.
+class _Stat extends StatelessWidget {
+  const _Stat({required this.label, required this.value});
+
+  final String label;
+  final String value;
 
   @override
-  Widget build(BuildContext context) => Container(
-    width: 36,
-    height: 36,
-    decoration: const BoxDecoration(
-      color: AppColors.blue,
-      shape: BoxShape.circle,
-    ),
-    child: const Icon(Icons.graphic_eq, color: Colors.white, size: 20),
-  );
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(right: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 2,
+        children: [
+          Text(
+            label,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+          Text(
+            value,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
-/// Tinted rounded icon square used on stat tiles.
-class _Badge extends StatelessWidget {
-  const _Badge({required this.icon, required this.color});
-
-  final IconData icon;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    width: 36,
-    height: 36,
-    decoration: BoxDecoration(
-      color: color.withValues(alpha: .14),
-      borderRadius: BorderRadius.circular(10),
-    ),
-    child: Icon(icon, size: 20, color: color),
-  );
-}
-
-/// Blue call-to-action card (kit's "Let's start learning" header).
+/// Today's block: the one main action, with the daily goal when set.
 class _Hero extends StatelessWidget {
   const _Hero({
     required this.goalLine,
@@ -487,104 +436,69 @@ class _Hero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final c = theme.colorScheme;
     return Container(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFF2F6DF2), AppColors.blue, Color(0xFF1D4FD0)],
-        ),
+        color: c.primary,
+        borderRadius: BorderRadius.circular(kRadius),
       ),
-      child: Stack(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 12,
         children: [
-          Positioned(
-            right: -8,
-            top: -8,
-            child: Icon(
-              Icons.graphic_eq,
-              size: 96,
-              color: Colors.white.withValues(alpha: .12),
-            ),
+          Text(
+            headline,
+            style: theme.textTheme.headlineSmall?.copyWith(color: c.onPrimary),
           ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 16,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(right: 64),
-                child: Text(
-                  headline,
-                  style: theme.textTheme.headlineSmall?.copyWith(
-                    color: Colors.white,
-                  ),
-                ),
-              ),
-              if (goalProgress case final progress?)
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 6,
-                  children: [
-                    Text(
-                      goalLine ?? '',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: Colors.white,
-                      ),
-                    ),
-                    LinearProgressIndicator(
-                      value: progress,
-                      minHeight: 6,
-                      color: AppColors.orange,
-                      backgroundColor: Colors.white.withValues(alpha: .25),
-                      borderRadius: BorderRadius.circular(3),
-                    ),
-                  ],
-                )
-              else
-                Container(
-                  height: 4,
-                  width: 56,
-                  decoration: BoxDecoration(
-                    color: AppColors.orange,
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-              if (suggestion case final text?)
+          if (goalProgress case final progress?)
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 6,
+              children: [
                 Text(
-                  text,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: Colors.white.withValues(alpha: .9),
+                  goalLine ?? '',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: c.onPrimary,
                   ),
                 ),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  FilledButton.icon(
-                    style: FilledButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      foregroundColor: AppColors.blue,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 24,
-                        vertical: 16,
-                      ),
-                    ),
-                    onPressed: onStart,
-                    icon: const Icon(Icons.mic),
-                    label: Text(button),
-                  ),
-                  if (nextTopic case final topic?)
-                    TextButton(
-                      style: TextButton.styleFrom(
-                        foregroundColor: Colors.white,
-                      ),
-                      onPressed: onNextTopic,
-                      child: Text(topic),
-                    ),
-                ],
+                LinearProgressIndicator(
+                  value: progress,
+                  minHeight: 6,
+                  color: c.onPrimary,
+                  backgroundColor: c.onPrimary.withValues(alpha: .25),
+                  borderRadius: BorderRadius.circular(3),
+                ),
+              ],
+            ),
+          if (suggestion case final text?)
+            Text(
+              text,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: c.onPrimary.withValues(alpha: .9),
               ),
+            ),
+          const SizedBox(height: 4),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: c.onPrimary,
+                  foregroundColor: c.primary,
+                ),
+                onPressed: onStart,
+                icon: const Icon(Icons.mic),
+                label: Text(button),
+              ),
+              if (nextTopic case final topic?)
+                TextButton(
+                  style: TextButton.styleFrom(foregroundColor: c.onPrimary),
+                  onPressed: onNextTopic,
+                  child: Text(topic),
+                ),
             ],
           ),
         ],

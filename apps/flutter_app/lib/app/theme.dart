@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Visual style after the "Speak Up" English-learning UI kit (Figma
-/// community): royal blue primary, orange/yellow accents, white rounded
-/// cards on a light grey-blue background.
+/// One blue for actions and the learner's own lines, neutral ink and white
+/// cards on a light grey-blue page. Green and orange only carry meaning
+/// (said right / try again), never decoration. Radii: [kRadius] for cards
+/// and blocks, 12 for controls.
 abstract final class AppColors {
   static const blue = Color(0xFF2563EB);
   static const blueSoft = Color(0xFFE4ECFF);
@@ -189,7 +190,7 @@ ThemeData _build(ColorScheme c, Color background) {
       backgroundColor: c.surface,
       selectedColor: c.primaryContainer,
       side: BorderSide(color: c.outlineVariant),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       labelStyle: text.labelLarge,
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
     ),
@@ -211,8 +212,8 @@ ThemeData _build(ColorScheme c, Color background) {
       iconColor: c.primary,
     ),
     progressIndicatorTheme: ProgressIndicatorThemeData(
-      color: c.secondary,
-      linearTrackColor: c.secondaryContainer,
+      color: c.primary,
+      linearTrackColor: c.surfaceContainerHighest,
       circularTrackColor: c.primaryContainer,
     ),
     dividerTheme: DividerThemeData(color: c.outlineVariant, space: 1),
@@ -226,7 +227,9 @@ ThemeData _build(ColorScheme c, Color background) {
     dialogTheme: DialogThemeData(
       backgroundColor: c.surface,
       surfaceTintColor: Colors.transparent,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(kRadius),
+      ),
     ),
   );
 }
