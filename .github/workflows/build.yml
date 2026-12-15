@@ -97,7 +97,9 @@ jobs:
           mkdir -p dist
           case "${{ matrix.target }}" in
             macos)
-              ditto -c -k --keepParent build/macos/Build/Products/Release/speaking_coach.app \
+              # Shown in Finder and the Dock as the app's name.
+              mv build/macos/Build/Products/Release/speaking_coach.app "build/macos/Build/Products/Release/스픽코.app"
+              ditto -c -k --keepParent "build/macos/Build/Products/Release/스픽코.app" \
                 "dist/SpeakingCoach-$version-macos.zip" ;;
             windows)
               (cd build/windows/x64/runner/Release && 7z a -tzip "$GITHUB_WORKSPACE/apps/flutter_app/dist/SpeakingCoach-$version-windows-x64.zip" .) ;;

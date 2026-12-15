@@ -98,7 +98,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In ko, this message translates to:
-  /// **'AI 영어 스피킹 코치'**
+  /// **'스픽코'**
   String get appTitle;
 
   /// No description provided for @homeHeadline.

@@ -1,4 +1,4 @@
-# Speaking Coach — AI 영어 말하기 코치
+# 스픽코 — AI 영어 말하기 코치
 
 AI와 영어로 대화하며 **말하기**를 연습하는 앱입니다. AI는 짧게 묻고, 여러분이 길게 말합니다. 대화가 끝나면 고칠 문장·어순·표현을 정리해 주고, 반복 복습으로 입에 붙게 도와줍니다.
 
@@ -16,8 +16,8 @@ AI와 영어로 대화하며 **말하기**를 연습하는 앱입니다. AI는 �
 |---|---|---|
 | **아이폰·아이패드** | 웹 앱: **https://leejaegyung.github.io/eng-talk-/** | **Safari**로 열기 → 공유 버튼 → **홈 화면에 추가** → 홈 화면 아이콘으로 실행. 설치·서명 필요 없음 |
 | **갤럭시 (Android)** | `SpeakingCoach-*-android.apk` | 폰에서 받아서 설치("알 수 없는 앱 설치" 허용). 다음 버전부터는 **덮어 설치**하면 기록이 유지돼요 |
-| **Windows** | `SpeakingCoach-*-windows-x64.zip` | 압축 해제 → `speaking_coach.exe` 실행. SmartScreen 경고가 뜨면 "추가 정보 → 실행" |
-| **Mac** | `SpeakingCoach-*-macos.zip` | 압축 해제 → 응용 프로그램으로 이동 → 실행하면 "열지 않음" 경고 → **완료** → 시스템 설정 → 개인정보 보호 및 보안 → **그래도 열기**. 처음 한 번만 |
+| **Windows** | `SpeakingCoach-*-windows-x64.zip` | 압축 해제 → `speaking_coach.exe`(창 이름: 스픽코) 실행. SmartScreen 경고가 뜨면 "추가 정보 → 실행" |
+| **Mac** | `SpeakingCoach-*-macos.zip` | 압축 해제 → **스픽코** 앱을 응용 프로그램으로 이동 → 실행하면 "열지 않음" 경고 → **완료** → 시스템 설정 → 개인정보 보호 및 보안 → **그래도 열기**. 처음 한 번만 |
 
 > 개인용 빌드라 Apple·Microsoft 공증이 없어서 처음 실행할 때 경고가 뜹니다. 위 방법으로 한 번만 허용하면 됩니다.
 

@@ -10,7 +10,7 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
-  String get appTitle => 'AI 영어 스피킹 코치';
+  String get appTitle => '스픽코';
 
   @override
   String get homeHeadline => '오늘도 영어로 말해볼까요?';

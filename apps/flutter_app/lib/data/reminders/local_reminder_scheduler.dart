@@ -39,7 +39,7 @@ class LocalReminderScheduler implements ReminderScheduler {
         iOS: darwin,
         macOS: darwin,
         windows: WindowsInitializationSettings(
-          appName: 'Speaking Coach',
+          appName: '스픽코',
           appUserModelId: 'dev.leejk.SpeakingCoach',
           guid: '6f1c2b8e-5a3d-4c7e-9b21-8d4e0f3a7c55',
         ),

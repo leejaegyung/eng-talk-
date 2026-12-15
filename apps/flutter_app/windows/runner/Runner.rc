@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "dev.leejk" "\0"
-            VALUE "FileDescription", "speaking_coach" "\0"
+            VALUE "FileDescription", "스픽코" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "speaking_coach" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 dev.leejk. All rights reserved." "\0"
             VALUE "OriginalFilename", "speaking_coach.exe" "\0"
-            VALUE "ProductName", "speaking_coach" "\0"
+            VALUE "ProductName", "스픽코" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END
