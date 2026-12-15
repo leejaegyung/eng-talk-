@@ -33,6 +33,7 @@ import '../data/vault/secure_storage_vault.dart';
 import '../domain/audio/audio_io.dart';
 import '../domain/audio/end_wait.dart';
 import '../domain/audio/speech_io.dart';
+import '../domain/audio/speech_rate.dart';
 import '../domain/credentials/credential_vault.dart';
 import '../domain/credentials/provider_account.dart';
 import '../domain/diagnostics/error_journal.dart';
@@ -136,7 +137,11 @@ final speechInputProvider = Provider<SpeechInput>((ref) {
 });
 
 final speechOutputProvider = Provider<SpeechOutput>((ref) {
-  final output = OsSpeechOutput();
+  final settings = ref.watch(settingsStoreProvider);
+  final output = OsSpeechOutput(
+    rate: () async =>
+        parseSpeechRate(await settings.read(SettingKeys.speechRate)),
+  );
   ref.onDispose(output.stop);
   return output;
 });

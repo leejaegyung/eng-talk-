@@ -2422,6 +2422,24 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'길게 3.5초'**
   String get settingsEndWaitLong;
+
+  /// No description provided for @settingsSpeechRate.
+  ///
+  /// In ko, this message translates to:
+  /// **'AI 말하기 속도'**
+  String get settingsSpeechRate;
+
+  /// No description provided for @settingsSpeechRateNote.
+  ///
+  /// In ko, this message translates to:
+  /// **'\'천천히\' 버튼은 고른 속도보다 더 느리게 읽어요.'**
+  String get settingsSpeechRateNote;
+
+  /// No description provided for @settingsSpeechRateValue.
+  ///
+  /// In ko, this message translates to:
+  /// **'{rate}배'**
+  String settingsSpeechRateValue(String rate);
 }
 
 class _AppLocalizationsDelegate

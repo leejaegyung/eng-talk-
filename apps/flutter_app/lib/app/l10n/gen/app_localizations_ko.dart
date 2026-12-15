@@ -1309,4 +1309,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsEndWaitLong => '길게 3.5초';
+
+  @override
+  String get settingsSpeechRate => 'AI 말하기 속도';
+
+  @override
+  String get settingsSpeechRateNote => '\'천천히\' 버튼은 고른 속도보다 더 느리게 읽어요.';
+
+  @override
+  String settingsSpeechRateValue(String rate) {
+    return '$rate배';
+  }
 }

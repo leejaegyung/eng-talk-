@@ -22,6 +22,7 @@ abstract final class SettingKeys {
   /// ('true'/'false'; unset = false).
   static const confirmSpeech = 'voice.confirm_speech';
   static const endWait = 'voice.end_wait';
+  static const speechRate = 'voice.rate';
 
   /// Speech recognizer: 'device' (default) or 'gemini' (recording sent to
   /// Gemini with the free key).

@@ -102,4 +102,13 @@ void main() {
     await pumpEventQueue();
     expect(state().endWait, EndWait.short);
   });
+
+  test('coach speaking speed is saved and restored', () async {
+    expect(state().speechRate, 1.0);
+    await ctrl().setSpeechRate(1.2);
+    expect(settings.values[SettingKeys.speechRate], '1.2');
+    container = make();
+    await pumpEventQueue();
+    expect(state().speechRate, 1.2);
+  });
 }

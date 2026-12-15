@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/l10n/gen/app_localizations.dart';
 import '../../domain/audio/end_wait.dart';
+import '../../domain/audio/speech_rate.dart';
 import '../../domain/settings/settings_store.dart';
 import '../common/failure_text.dart';
 import '../common/goal_picker.dart';
@@ -142,6 +143,30 @@ class SettingsScreen extends ConsumerWidget {
                 subtitle: Text(l10n.chatGptLabFreeVoiceNote),
                 value: s.speakReplies,
                 onChanged: ctrl.setSpeakReplies,
+              ),
+              ListTile(
+                leading: const Icon(Icons.speed),
+                title: Text(l10n.settingsSpeechRate),
+                subtitle: Text(l10n.settingsSpeechRateNote),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(72, 0, 16, 8),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final r in speechRates)
+                        ChoiceChip(
+                          label: Text(l10n.settingsSpeechRateValue('$r')),
+                          selected: s.speechRate == r,
+                          showCheckmark: false,
+                          onSelected: (_) => ctrl.setSpeechRate(r),
+                        ),
+                    ],
+                  ),
+                ),
               ),
               SwitchListTile(
                 secondary: const Icon(Icons.hearing),

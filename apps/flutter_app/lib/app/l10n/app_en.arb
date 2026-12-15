@@ -387,5 +387,8 @@
   "settingsEndWaitNote": "Sends after this much silence. Shorter gets replies sooner but may cut you off while you think.",
   "settingsEndWaitShort": "Short 1.5 s",
   "settingsEndWaitNormal": "Normal 2.5 s",
-  "settingsEndWaitLong": "Long 3.5 s"
+  "settingsEndWaitLong": "Long 3.5 s",
+  "settingsSpeechRate": "Coach speaking speed",
+  "settingsSpeechRateNote": "The \"slower\" button reads slower than the speed you pick.",
+  "settingsSpeechRateValue": "{rate}×"
 }

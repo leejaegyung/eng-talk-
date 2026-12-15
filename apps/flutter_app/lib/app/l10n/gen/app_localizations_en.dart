@@ -1353,4 +1353,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsEndWaitLong => 'Long 3.5 s';
+
+  @override
+  String get settingsSpeechRate => 'Coach speaking speed';
+
+  @override
+  String get settingsSpeechRateNote =>
+      'The \"slower\" button reads slower than the speed you pick.';
+
+  @override
+  String settingsSpeechRateValue(String rate) {
+    return '$rate×';
+  }
 }

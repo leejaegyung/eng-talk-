@@ -23,6 +23,7 @@ const backupSettingKeys = [
   'voice.auto_barge_in',
   'voice.engine',
   'voice.end_wait',
+  'voice.rate',
   'app.language',
 ];
 
