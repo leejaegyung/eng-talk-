@@ -4,11 +4,13 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/l10n/gen/app_localizations.dart';
 import '../../domain/audio/end_wait.dart';
 import '../../domain/audio/speech_rate.dart';
+import '../../domain/reminders/daily_reminder.dart';
 import '../../domain/settings/settings_store.dart';
 import '../common/failure_text.dart';
 import '../common/goal_picker.dart';
 import '../common/language_picker.dart';
 import '../common/privacy_notice.dart';
+import '../common/reminder_controller.dart';
 import '../common/update_banner.dart';
 import '../common/update_controller.dart';
 import 'ai_choice_settings.dart';
@@ -24,6 +26,8 @@ class SettingsScreen extends ConsumerWidget {
     final ctrl = ref.read(settingsProvider.notifier);
     final theme = Theme.of(context);
     final update = ref.watch(updateProvider);
+    final reminder = ref.watch(reminderProvider);
+    final reminders = ref.read(reminderProvider.notifier);
 
     Widget section(String title) => Padding(
       padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
@@ -223,6 +227,60 @@ class SettingsScreen extends ConsumerWidget {
                 value: s.confirmSpeech,
                 onChanged: ctrl.setConfirmSpeech,
               ),
+              section(l10n.reminderSection),
+              if (!reminder.supported)
+                ListTile(
+                  leading: const Icon(Icons.notifications_off_outlined),
+                  title: Text(l10n.reminderDaily),
+                  subtitle: Text(l10n.reminderWebNote),
+                  enabled: false,
+                )
+              else ...[
+                SwitchListTile(
+                  secondary: const Icon(Icons.notifications_outlined),
+                  title: Text(l10n.reminderDaily),
+                  subtitle: Text(
+                    reminder.denied
+                        ? l10n.reminderDenied
+                        : l10n.reminderDailyNote,
+                  ),
+                  value: reminder.on,
+                  onChanged: (on) => reminders.setOn(
+                    on,
+                    title: l10n.reminderTitle,
+                    body: l10n.reminderBody,
+                  ),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.schedule),
+                  title: Text(l10n.reminderTimeLabel),
+                  enabled: reminder.on,
+                  trailing: Text(
+                    MaterialLocalizations.of(context).formatTimeOfDay(
+                      TimeOfDay(
+                        hour: reminder.time.hour,
+                        minute: reminder.time.minute,
+                      ),
+                    ),
+                    style: theme.textTheme.titleMedium,
+                  ),
+                  onTap: () async {
+                    final picked = await showTimePicker(
+                      context: context,
+                      initialTime: TimeOfDay(
+                        hour: reminder.time.hour,
+                        minute: reminder.time.minute,
+                      ),
+                    );
+                    if (picked == null) return;
+                    await reminders.setTime(
+                      ReminderTime(picked.hour, picked.minute),
+                      title: l10n.reminderTitle,
+                      body: l10n.reminderBody,
+                    );
+                  },
+                ),
+              ],
               section(l10n.settingsDataSection),
               ListTile(
                 leading: const Icon(Icons.download_outlined),

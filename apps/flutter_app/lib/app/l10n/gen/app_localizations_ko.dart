@@ -1356,4 +1356,28 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get settingsInlineUpgradeNote =>
       '내가 한 말 아래에 고친 문장을 바로 보여줘요. 요청이 늘어 구독 사용량이 조금 더 들어요.';
+
+  @override
+  String get reminderSection => '알림';
+
+  @override
+  String get reminderDaily => '매일 학습 알림';
+
+  @override
+  String get reminderDailyNote => '정한 시간에 알려 드려요. 그날 이미 연습했으면 알리지 않아요.';
+
+  @override
+  String get reminderDenied => '알림이 허용되지 않았어요. 기기 설정에서 이 앱의 알림을 켜 주세요.';
+
+  @override
+  String get reminderTimeLabel => '알림 시간';
+
+  @override
+  String get reminderWebNote => '웹 앱(아이폰·아이패드)에서는 정해진 시간에 알림을 보낼 수 없어요.';
+
+  @override
+  String get reminderTitle => '영어 말하기 시간이에요';
+
+  @override
+  String get reminderBody => '오늘도 몇 분만 영어로 말해 볼까요?';
 }

@@ -5,12 +5,12 @@ import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:speaking_coach/data/db/app_database.dart' show AppDatabase;
 import 'package:speaking_coach/data/sessions/drift_session_repository.dart';
-
 import 'package:speaking_coach/domain/audio/audio_io.dart';
 import 'package:speaking_coach/domain/audio/speech_io.dart';
 import 'package:speaking_coach/domain/credentials/credential_vault.dart';
 import 'package:speaking_coach/domain/credentials/provider_account.dart';
 import 'package:speaking_coach/domain/providers/ai_provider.dart';
+import 'package:speaking_coach/domain/reminders/daily_reminder.dart';
 import 'package:speaking_coach/domain/sessions/export.dart';
 import 'package:speaking_coach/domain/settings/settings_store.dart';
 
@@ -353,4 +353,36 @@ class FakeBackupPicker implements BackupPicker {
 
   @override
   Future<String?> pick() async => content;
+}
+
+class FakeReminderScheduler implements ReminderScheduler {
+  FakeReminderScheduler({this.supported = true, this.allow = true});
+
+  @override
+  final bool supported;
+  bool allow;
+  List<DateTime> scheduled = [];
+  String? title;
+  String? body;
+  int cancels = 0;
+
+  @override
+  Future<bool> requestPermission() async => allow;
+
+  @override
+  Future<void> scheduleAll(
+    List<DateTime> times, {
+    required String title,
+    required String body,
+  }) async {
+    scheduled = [...times];
+    this.title = title;
+    this.body = body;
+  }
+
+  @override
+  Future<void> cancelAll() async {
+    scheduled = [];
+    cancels++;
+  }
 }

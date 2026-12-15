@@ -24,6 +24,8 @@ abstract final class SettingKeys {
   static const endWait = 'voice.end_wait';
   static const speechRate = 'voice.rate';
   static const inlineUpgrade = 'coach.inline_upgrade';
+  static const reminderOn = 'reminder.on';
+  static const reminderTime = 'reminder.time';
 
   /// Speech recognizer: 'device' (default) or 'gemini' (recording sent to
   /// Gemini with the free key).

@@ -1403,4 +1403,31 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsInlineUpgradeNote =>
       'Shows a fixed sentence under what you said. Uses a bit more of your plan.';
+
+  @override
+  String get reminderSection => 'Reminders';
+
+  @override
+  String get reminderDaily => 'Daily practice reminder';
+
+  @override
+  String get reminderDailyNote =>
+      'A nudge at your time. No nudge on days you\'ve already practised.';
+
+  @override
+  String get reminderDenied =>
+      'Notifications aren\'t allowed. Turn them on for this app in your device settings.';
+
+  @override
+  String get reminderTimeLabel => 'Reminder time';
+
+  @override
+  String get reminderWebNote =>
+      'The web app (iPhone/iPad) can\'t send reminders at a set time.';
+
+  @override
+  String get reminderTitle => 'Time to speak English';
+
+  @override
+  String get reminderBody => 'How about a few minutes of speaking today?';
 }

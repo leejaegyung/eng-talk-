@@ -100,3 +100,9 @@ Galaxy(Android)는 배포 빌드(APK)를 설치해 최종 확인만 한다(USB �
 - 적용: Android = APK를 앱 캐시(`updates/`)에 받아 FileProvider로 시스템 설치 화면 열기(`REQUEST_INSTALL_PACKAGES`, 사용자가 "설치" 확인, 고정 서명 키라 덮어 설치·기록 유지). 웹 = 새로고침. 데스크톱·iOS 앱 = 릴리스 페이지 열기. 실패 시 다운로드 페이지 안내.
 - 설치 파일은 이 저장소의 `github.com/<repo>/releases/download/` HTTPS 주소만 받는다. 네이티브 쪽도 앱 캐시 `updates/` 안의 파일만 설치 화면에 넘긴다.
 - 대안: Obtainium(별도 앱 필요), Play 비공개 테스트(ADR-006 변경·등록비) — 채택 안 함.
+
+## ADR-019 매일 학습 알림: 기기 로컬 알림 — 확정 (2026-12-15)
+사용자 선택. 서버가 없으므로(푸시 불가) `flutter_local_notifications`로 기기에 예약.
+- 앞으로 7일을 하루씩 예약하고, 홈이 갱신될 때(앱 열기·대화 종료)와 설정 변경 시 다시 예약 → 그날 이미 연습했으면 오늘 알림은 빠짐. 앱을 7일 넘게 안 열면 알림도 멈춤(의도: 계속 조르지 않기).
+- Android: 정확한 알람 권한 없이 `inexactAllowWhileIdle`(몇 분 늦을 수 있음), 재부팅 후 재예약 수신기, Android 13+ 알림 권한은 켤 때 요청. 플러그인 요구로 compileSdk 37·AGP 9.1.1·desugaring.
+- 웹 앱(iPhone)은 닫힌 페이지를 정해진 시간에 깨울 수 없어 미지원(설정에 안내). 문구는 고정("오늘도 몇 분만…"), 측정하지 않은 수치는 넣지 않음.

@@ -22,6 +22,7 @@ import '../data/providers/gemini/gemini_client.dart';
 import '../data/providers/gemini/provider_catalog.dart' as gemini;
 import '../data/providers/openai/openai_client.dart';
 import '../data/providers/openai/provider_catalog.dart';
+import '../data/reminders/local_reminder_scheduler.dart';
 import '../data/sessions/drift_session_repository.dart';
 import '../data/settings/drift_settings_store.dart';
 import '../data/speech/gemini_speech_input.dart';
@@ -40,6 +41,7 @@ import '../domain/diagnostics/error_journal.dart';
 import '../domain/providers/ai_choice.dart';
 import '../domain/providers/ai_provider.dart';
 import '../domain/providers/provider_failure.dart';
+import '../domain/reminders/daily_reminder.dart';
 import '../domain/sessions/export.dart';
 import '../domain/sessions/session_repository.dart';
 import '../domain/settings/settings_store.dart';
@@ -321,4 +323,11 @@ final appUpdaterProvider = Provider<AppUpdater>((ref) {
 /// Opens the release page; the way out when [appUpdaterProvider] fails.
 final releasePageOpenerProvider = Provider<AppUpdater>(
   (ref) => PlatformInfo.isWeb ? ReloadUpdater() : PageUpdater(),
+);
+
+/// Daily study reminders (local notifications; none on the web).
+final reminderSchedulerProvider = Provider<ReminderScheduler>(
+  (ref) => PlatformInfo.isWeb
+      ? UnsupportedReminderScheduler()
+      : LocalReminderScheduler(),
 );

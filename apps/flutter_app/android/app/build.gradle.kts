@@ -6,10 +6,13 @@ plugins {
 
 android {
     namespace = "dev.leejk.speaking_coach"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications needs 37 (Flutter's default is 36).
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        // Scheduled notifications on older Android (flutter_local_notifications).
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -66,4 +69,5 @@ flutter {
 dependencies {
     // FileProvider for the in-app update (MainActivity).
     implementation("androidx.core:core:1.13.1")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

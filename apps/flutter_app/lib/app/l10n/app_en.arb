@@ -401,5 +401,13 @@
   "sayItReady": "It's in the input box. Send it, or say it out loud with 🎤.",
   "conversationUpgrade": "More natural: {better}",
   "settingsInlineUpgrade": "Show a more natural version as I talk",
-  "settingsInlineUpgradeNote": "Shows a fixed sentence under what you said. Uses a bit more of your plan."
+  "settingsInlineUpgradeNote": "Shows a fixed sentence under what you said. Uses a bit more of your plan.",
+  "reminderSection": "Reminders",
+  "reminderDaily": "Daily practice reminder",
+  "reminderDailyNote": "A nudge at your time. No nudge on days you've already practised.",
+  "reminderDenied": "Notifications aren't allowed. Turn them on for this app in your device settings.",
+  "reminderTimeLabel": "Reminder time",
+  "reminderWebNote": "The web app (iPhone/iPad) can't send reminders at a set time.",
+  "reminderTitle": "Time to speak English",
+  "reminderBody": "How about a few minutes of speaking today?"
 }

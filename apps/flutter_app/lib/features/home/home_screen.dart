@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -11,6 +13,7 @@ import '../../domain/conversation/session_enums.dart';
 import '../../domain/learning/learner_level.dart';
 import '../common/goal_picker.dart';
 import '../common/mode_text.dart';
+import '../common/reminder_controller.dart';
 import '../common/update_banner.dart';
 import '../conversation/conversation_request.dart';
 import '../setup/setup_controller.dart';
@@ -26,6 +29,16 @@ class HomeScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final data = ref.watch(homeProvider).value;
+    // Today's practice decides whether today still gets a reminder.
+    ref.listen(homeProvider, (_, next) {
+      if (next.hasValue) {
+        unawaited(
+          ref
+              .read(reminderProvider.notifier)
+              .sync(title: l10n.reminderTitle, body: l10n.reminderBody),
+        );
+      }
+    });
 
     String minSec(Duration d) =>
         l10n.resultMinSec(d.inMinutes, d.inSeconds % 60);

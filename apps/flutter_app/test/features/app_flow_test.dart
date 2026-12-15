@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:speaking_coach/app/notifying_session_repository.dart';
 import 'package:speaking_coach/domain/audio/speech_io.dart';
 import 'package:speaking_coach/domain/conversation/session_enums.dart';
 import 'package:speaking_coach/domain/feedback/feedback.dart';
@@ -731,6 +732,50 @@ void main() {
     await settle(tester);
     expect(find.text('✨ 더 자연스럽게: I went to work by bus.'), findsOneWidget);
     expect(find.text('지난 일은 과거형'), findsOneWidget);
+  });
+
+  testWidgets('daily reminder: on, time, skipped today after practice', (
+    tester,
+  ) async {
+    final h = Harness()..now = DateTime(2026, 12, 15, 9);
+    await h.boot(tester);
+    await tester.tap(find.byIcon(Icons.settings_outlined));
+    await settle(tester);
+    await tapText(tester, '매일 학습 알림');
+    expect(h.settings.values[SettingKeys.reminderOn], 'true');
+    expect(h.reminders.scheduled.first, DateTime(2026, 12, 15, 20));
+    expect(h.reminders.scheduled, hasLength(7));
+    expect(h.reminders.title, '영어 말하기 시간이에요');
+
+    // Practised today: today's reminder goes when home reloads.
+    final id = await h.repo.start(const SessionSetup(), h.now);
+    await h.repo.finish(
+      id,
+      status: SessionStatus.completed,
+      endedAt: h.now.add(const Duration(minutes: 5)),
+    );
+    await tester.tap(find.byType(BackButton));
+    await settle(tester);
+    h.container(tester).read(dataVersionProvider.notifier).bump();
+    await settle(tester);
+    expect(h.reminders.scheduled.first, DateTime(2026, 12, 16, 20));
+
+    // Off clears them.
+    await tester.tap(find.byIcon(Icons.settings_outlined));
+    await settle(tester);
+    await tapText(tester, '매일 학습 알림');
+    expect(h.reminders.scheduled, isEmpty);
+  });
+
+  testWidgets('daily reminder refused by the OS stays off', (tester) async {
+    final h = Harness();
+    h.reminders.allow = false;
+    await h.boot(tester);
+    await tester.tap(find.byIcon(Icons.settings_outlined));
+    await settle(tester);
+    await tapText(tester, '매일 학습 알림');
+    expect(h.settings.values[SettingKeys.reminderOn], isNull);
+    expect(find.textContaining('알림이 허용되지 않았어요'), findsOneWidget);
   });
 
   testWidgets('review: repeat each sentence N times with check boxes', (

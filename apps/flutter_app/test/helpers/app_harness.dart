@@ -43,6 +43,7 @@ class Harness {
   final exporter = CapturingExporter();
   final journal = MemoryErrorJournal();
   final backupPicker = FakeBackupPicker();
+  final reminders = FakeReminderScheduler();
   late final DriftSessionRepository repo;
   DateTime now = DateTime(2026, 10, 17, 9);
   Future<String> Function() selectModel = () async => 'plan-model';
@@ -66,6 +67,7 @@ class Harness {
     dataExporterProvider.overrideWithValue(exporter),
     errorJournalProvider.overrideWithValue(journal),
     backupPickerProvider.overrideWithValue(backupPicker),
+    reminderSchedulerProvider.overrideWithValue(reminders),
     clockProvider.overrideWithValue(() => now),
     sessionRepositoryProvider.overrideWith(
       (ref) => NotifyingSessionRepository(
