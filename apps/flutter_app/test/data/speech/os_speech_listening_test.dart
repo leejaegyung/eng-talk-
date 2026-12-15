@@ -172,12 +172,27 @@ void main() {
       debugDefaultTargetPlatformOverride = TargetPlatform.android;
       platform.segments.add((partials: ['Hello'], finals: null));
       final listening = mic.listenOnce();
+      while (platform.listens == 0) {
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      }
       await Future<void>.delayed(const Duration(milliseconds: 10));
       await mic.stop();
       expect(await listening, 'Hello');
       expect(platform.listens, 1);
     },
   );
+
+  test('a stop before the recognizer has started ends the listen', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    final gate = Completer<Duration>();
+    mic = OsSpeechInput(endSilence: () => gate.future);
+    platform.segments.add((partials: ['Hello'], finals: null));
+    final listening = mic.listenOnce();
+    await mic.stop();
+    gate.complete(const Duration(seconds: 2));
+    expect(await listening, '');
+    expect(platform.listens, 0);
+  });
 
   test(
     'Apple: one segment (its own 3 s pause already allows thinking)',

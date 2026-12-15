@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:speaking_coach/domain/providers/provider_failure.dart';
 import 'package:speaking_coach/domain/settings/settings_store.dart';
 

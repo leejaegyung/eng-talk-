@@ -71,11 +71,13 @@ class OsSpeechInput implements SpeechInput {
     List<String> hints = const [],
     Duration startTimeout = const Duration(seconds: 8),
   }) async {
-    if (!await ensureAvailable()) return '';
-    final endSilence = await _endSilenceOf();
-    _active = this;
+    // Reset before any await, so a stop during setup isn't forgotten.
     _stopRequested = false;
     lastIssue = null;
+    if (!await ensureAvailable()) return '';
+    final endSilence = await _endSilenceOf();
+    if (_stopRequested) return '';
+    _active = this;
     final parts = <String>[];
     String joined([String current = '']) =>
         [...parts, if (current.isNotEmpty) current].join(' ');

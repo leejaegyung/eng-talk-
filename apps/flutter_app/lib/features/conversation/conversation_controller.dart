@@ -223,6 +223,10 @@ class ConversationController extends Notifier<ConversationState> {
   bool _autoBargeIn = false;
   bool _cancelWatch = false;
 
+  /// Bumped when the learner takes the floor: the reply being read stops
+  /// there, even while more of it streams in.
+  int _hush = 0;
+
   /// From earlier sessions (P2-4): expressions to reuse and a mistake that
   /// keeps coming back.
   List<String> _reviewExpressions = const [];
@@ -668,6 +672,7 @@ class ConversationController extends Notifier<ConversationState> {
       return;
     }
     if (state.phase != SessionPhase.aiSpeaking) return;
+    _hush++;
     await _voice.stop();
     await _replying;
   }
@@ -783,17 +788,17 @@ class ConversationController extends Notifier<ConversationState> {
     // Read aloud sentence by sentence while the rest streams in, so the
     // learner hears the start of the reply without waiting for all of it.
     final speech = ReplySpeechBuffer();
+    final hush = _hush;
     final spoken = Completer<void>();
     var speaking = false;
     var replyDone = false;
     DateTime? spokenAt;
     void speakNext() {
       if (speaking || spoken.isCompleted) return;
-      final part = _speakReplies && current()
-          ? speech.take(end: replyDone)
-          : null;
+      final silenced = !_speakReplies || !current() || _hush != hush;
+      final part = silenced ? null : speech.take(end: replyDone);
       if (part == null) {
-        if (replyDone || !current()) spoken.complete();
+        if (replyDone || silenced) spoken.complete();
         return;
       }
       speaking = true;

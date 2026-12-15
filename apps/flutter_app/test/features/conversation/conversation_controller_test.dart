@@ -289,6 +289,37 @@ void main() {
     expect(voice.spoken, ['That sounds like a really fun weekend.']);
   });
 
+  test(
+    'typing over a reply that is still streaming silences the rest',
+    () async {
+      final gate = Completer<void>();
+      ai
+        ..gate = gate.future
+        ..reply = const [
+          TextDelta('That sounds like a really fun weekend. Badminton '),
+          TextDelta('is great exercise. Who won?'),
+        ];
+      voice
+        ..spoken.clear()
+        ..hold = Completer();
+      unawaited(ctrl().send('I played badminton.'));
+      await pumpEventQueue();
+      expect(voice.spoken, ['That sounds like a really fun weekend.']);
+
+      ai
+        ..gate = null
+        ..reply = const [TextDelta('Oh, I see!')];
+      final typing = ctrl().send('Actually, I lost.');
+      await pumpEventQueue();
+      gate.complete();
+      await typing;
+      expect(voice.spoken, [
+        'That sounds like a really fun weekend.',
+        'Oh, I see!',
+      ]);
+    },
+  );
+
   test('paused mid-reply: fragment dropped, asked again on resume', () async {
     final gate = Completer<void>();
     ai.gate = gate.future;
