@@ -27,7 +27,9 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   FlutterWindow window(project);
   Win32Window::Point origin(10, 10);
   Win32Window::Size size(1280, 720);
-  if (!window.Create(L"\uC2A4\uD53D\uCF54", origin, size)  // 스픽코) {
+  // Window title: the app name in Hangul, as escapes (MSVC reads this
+  // file in the system code page, not UTF-8).
+  if (!window.Create(L"\uC2A4\uD53D\uCF54", origin, size)) {
     return EXIT_FAILURE;
   }
   window.SetQuitOnClose(true);
