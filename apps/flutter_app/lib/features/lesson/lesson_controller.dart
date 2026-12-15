@@ -160,6 +160,9 @@ class LessonController extends Notifier<LessonState> {
     final mic = ref.read(speechInputProvider);
     if (mistakes == null || state.listeningTo != null) return;
     if (!await mic.ensureAvailable() || !ref.mounted) return;
+    // An example still being read would be heard as the answer.
+    await ref.read(speechOutputProvider).stop();
+    if (!ref.mounted) return;
     state = state.copyWith(listeningTo: i);
     final heard = (await mic.listenOnce()).trim();
     if (!ref.mounted) return;

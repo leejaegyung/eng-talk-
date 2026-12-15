@@ -106,6 +106,7 @@ class AssessmentController extends Notifier<AssessmentState> {
 
   Future<void> next() async {
     await ref.read(speechOutputProvider).stop();
+    if (!ref.mounted) return;
     if (state.step < AssessmentState.questionCount) {
       state = state.copyWith(step: state.step + 1, partial: '');
       await _readQuestion();

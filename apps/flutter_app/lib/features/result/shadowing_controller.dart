@@ -95,6 +95,7 @@ class ShadowingController extends Notifier<ShadowingState> {
     if (state.busy) return;
     final voice = ref.read(speechOutputProvider);
     await voice.stop();
+    if (!ref.mounted) return;
     state = state.copyWith(playing: i);
     await voice.speak(state.sentences[i], slow: slow);
     if (ref.mounted) state = state.copyWith(clearPlaying: true);
@@ -107,6 +108,7 @@ class ShadowingController extends Notifier<ShadowingState> {
     if (state.busy || !await mic.ensureAvailable()) return;
     if (!ref.mounted) return;
     await ref.read(speechOutputProvider).stop();
+    if (!ref.mounted) return;
     state = state.copyWith(listeningTo: i, clearPlaying: true);
     final heard = (await mic.listenOnce()).trim();
     if (!ref.mounted) return;

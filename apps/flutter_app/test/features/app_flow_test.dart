@@ -197,6 +197,13 @@ void main() {
     await tester.tap(find.byTooltip('듣기').first);
     await settle(tester);
     expect(h.voice.spoken.last, 'I walked to work.');
+    // Practising stops a sentence still being read (it would be heard).
+    final stops = h.voice.stops;
+    final say = find.widgetWithIcon(FilledButton, Icons.mic).first;
+    await tester.ensureVisible(say);
+    await tester.tap(say);
+    await settle(tester);
+    expect(h.voice.stops, greaterThan(stops));
     await tester.tap(find.byType(BackButton));
     await settle(tester);
     await tapText(tester, '30일');
