@@ -39,7 +39,7 @@ class _AiChoiceState extends ConsumerState<AiChoiceSettings> {
     final small = theme.textTheme.bodySmall;
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 12,

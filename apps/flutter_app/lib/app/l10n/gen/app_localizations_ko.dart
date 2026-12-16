@@ -324,10 +324,16 @@ class AppLocalizationsKo extends AppLocalizations {
       'ChatGPT 구독은 추가 요금이 없어요. Gemini는 Google AI Studio의 무료 API 키로 쓸 수 있어요.';
 
   @override
-  String get settingsVoiceSection => '음성';
+  String get settingsVoiceSection => 'AI 목소리';
 
   @override
-  String get settingsInfoSection => '정보';
+  String get settingsInfoSection => '앱';
+
+  @override
+  String get settingsLearningSection => '학습';
+
+  @override
+  String get settingsListenSection => '내 말 듣기';
 
   @override
   String get settingsPrivacy => '데이터 처리 안내';
@@ -1046,7 +1052,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsAutoBargeInNote =>
-      '자동 듣기가 켜져 있을 때 AI가 말하는 동안에도 들어요. 스피커로 들으면 AI 목소리를 내 말로 알아들을 수 있어서 이어폰을 쓸 때만 켜세요.';
+      '이어폰을 쓸 때만 켜세요. AI가 말하는 중에도 내 말을 들어요(스피커로는 AI 목소리를 내 말로 알아들을 수 있어요).';
 
   @override
   String get settingsDiagnostics => '진단 정보 내보내기';
@@ -1076,7 +1082,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsRestoreNote =>
-      '내보낸 speaking-coach.json을 고르면 기록·복습·목표를 불러와요. 이미 있는 대화는 건너뛰어요.';
+      '내보낸 백업 파일(JSON·CSV)을 불러와요. 이미 있는 대화는 건너뛰어요.';
 
   @override
   String settingsRestored(int added, int skipped) {

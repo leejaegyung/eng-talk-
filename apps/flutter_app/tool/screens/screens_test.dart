@@ -163,6 +163,14 @@ void main() {
     await shot(tester, 'settings');
   });
 
+  testWidgets('settings, whole page', (tester) async {
+    await phone(tester);
+    // Tall enough to show every group at once.
+    tester.view.physicalSize = const Size(1170, 3 * 3300);
+    await tester.tap(find.byTooltip('설정'));
+    await shot(tester, 'settings_full');
+  });
+
   testWidgets('onboarding', (tester) async {
     await phone(tester, h: Harness(settings: MemorySettings({})));
     await shot(tester, 'onboarding');

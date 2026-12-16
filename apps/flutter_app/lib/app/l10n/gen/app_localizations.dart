@@ -644,14 +644,26 @@ abstract class AppLocalizations {
   /// No description provided for @settingsVoiceSection.
   ///
   /// In ko, this message translates to:
-  /// **'음성'**
+  /// **'AI 목소리'**
   String get settingsVoiceSection;
 
   /// No description provided for @settingsInfoSection.
   ///
   /// In ko, this message translates to:
-  /// **'정보'**
+  /// **'앱'**
   String get settingsInfoSection;
+
+  /// No description provided for @settingsLearningSection.
+  ///
+  /// In ko, this message translates to:
+  /// **'학습'**
+  String get settingsLearningSection;
+
+  /// No description provided for @settingsListenSection.
+  ///
+  /// In ko, this message translates to:
+  /// **'내 말 듣기'**
+  String get settingsListenSection;
 
   /// No description provided for @settingsPrivacy.
   ///
@@ -1958,7 +1970,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAutoBargeInNote.
   ///
   /// In ko, this message translates to:
-  /// **'자동 듣기가 켜져 있을 때 AI가 말하는 동안에도 들어요. 스피커로 들으면 AI 목소리를 내 말로 알아들을 수 있어서 이어폰을 쓸 때만 켜세요.'**
+  /// **'이어폰을 쓸 때만 켜세요. AI가 말하는 중에도 내 말을 들어요(스피커로는 AI 목소리를 내 말로 알아들을 수 있어요).'**
   String get settingsAutoBargeInNote;
 
   /// No description provided for @settingsDiagnostics.
@@ -2012,7 +2024,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsRestoreNote.
   ///
   /// In ko, this message translates to:
-  /// **'내보낸 speaking-coach.json을 고르면 기록·복습·목표를 불러와요. 이미 있는 대화는 건너뛰어요.'**
+  /// **'내보낸 백업 파일(JSON·CSV)을 불러와요. 이미 있는 대화는 건너뛰어요.'**
   String get settingsRestoreNote;
 
   /// No description provided for @settingsRestored.

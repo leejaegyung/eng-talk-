@@ -336,10 +336,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'The ChatGPT plan has no extra charge. Gemini works with a free API key from Google AI Studio.';
 
   @override
-  String get settingsVoiceSection => 'Voice';
+  String get settingsVoiceSection => 'Coach voice';
 
   @override
-  String get settingsInfoSection => 'About';
+  String get settingsInfoSection => 'App';
+
+  @override
+  String get settingsLearningSection => 'Learning';
+
+  @override
+  String get settingsListenSection => 'Listening';
 
   @override
   String get settingsPrivacy => 'How your data is handled';
@@ -1080,7 +1086,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAutoBargeInNote =>
-      'With auto-listen on, it also listens while the AI speaks. On speakers the AI\'s own voice can be heard as yours, so turn this on only with earphones.';
+      'Only with earphones. It keeps listening while the AI speaks (on speakers it can mistake the AI\'s voice for yours).';
 
   @override
   String get settingsDiagnostics => 'Export diagnostics';
@@ -1110,7 +1116,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsRestoreNote =>
-      'Pick an exported speaking-coach.json to bring back history, reviews and goals. Conversations already here are skipped.';
+      'Bring back an exported backup (JSON or CSV). Conversations already here are skipped.';
 
   @override
   String settingsRestored(int added, int skipped) {
